@@ -1,0 +1,100 @@
+# MEMORY — Postgrado UNEMI
+
+Decisiones, supuestos y hallazgos que no se deducen leyendo el código. Añade una entrada con
+fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
+
+## Decisiones de producto (2026-12-01)
+
+- El nombre visible es **"Postgrado UNEMI"**. La portada muestra todas las maestrías de fondo,
+  desenfocadas, y un grid de áreas para empezar a elegir.
+- La experiencia imita a Prezi: un solo lienzo y una cámara que vuela con zoom hacia la
+  maestría elegida. También se vuela de una maestría a otra (enlaces de homologación y el
+  selector de la barra superior).
+- Enlaces directos: `/#a=<índice de área>` y `/#m=<id>`. El botón Atrás del navegador y la
+  tecla Escape suben un nivel (maestría → área → portada).
+- Tema claro: fondo claro y letras oscuras. **El color de UNEMI es `#042e46`** (indicado por
+  el cliente el 2026-12-01; la primera versión era oscura y se descartó). Los colores de área
+  y las tipografías (Sora + Inter) siguen siendo una propuesta: no hay logo ni manual de marca
+  en el repositorio.
+- La selección es en dos pasos con tarjetas: primero un grid de áreas y luego el grid de
+  maestrías del área. Al elegir área la cámara hace zoom al grupo pero el mapa sigue
+  desenfocado; solo se enfoca al entrar a una maestría. El cliente pidió esto porque el
+  buscador de la primera versión no era lo bastante fácil; no volver a un combobox en la portada.
+- El buscador de la barra de la ficha sigue el mismo orden (pedido por el cliente el
+  2026-12-01): al abrirlo lista las áreas y, al elegir una, las maestrías de esa área, siempre
+  en formato de lista. Si se escribe sin haber elegido área, busca en todas.
+
+- **Inscripción por WhatsApp** (pedido por el cliente el 2026-12-01): botón flotante abajo a
+  la derecha que abre un chat con **+593 968 366 623** (`lib/contacto.ts`; el número lo dio el
+  cliente, no viene del JSON). Antes de abrir el chat se eligen las cuotas: siempre 3, 6, 9 o
+  12, fijas y sin relación con la duración del programa ni con lo elegido en el simulador.
+  Mensaje: "Quiero inscribirme a la <nombre> con esta forma de pago: <n> cuotas." El botón solo
+  aparece dentro de la ficha, porque el mensaje necesita el nombre de la maestría (decisión
+  propia, no pedida por el cliente).
+
+## Datos
+
+- Fuente: `../datos/maestrias.json`, extraído de https://unemidatos.wavesofai.com/ el
+  2026-12-01. 68 programas, 5 áreas. `data/maestrias.json` es una copia (`npm run datos`).
+- Campos que **no** se muestran en la ficha, a propósito:
+  - `alertas`: son notas internas de calidad del dato ("perfil pendiente de revisar",
+    "posible error de escritura"), no información para el aspirante.
+  - `nombre_original` y `ficha_texto`: repiten lo que ya se muestra campo por campo.
+- Inconsistencias conocidas del JSON que la ficha muestra tal cual:
+  - `modalidad` y `modalidad_en_ficha` difieren en varios programas → se muestran ambas
+    ("Según la ficha: …").
+  - `cohorte` y `observacion` a veces se contradicen (cohorte "II", observación "COHORTE I
+    2027") → se muestran las dos en "Convocatoria".
+  - `precio_en_ficha` difiere de `precio_usd` en los id 31 y 40 → se muestra una nota.
+  - 2 programas no tienen duración, horario ni requisitos; 1 no tiene fecha de inicio de clases;
+    7 no tienen imagen de ficha.
+  - Varios `perfil_ingreso` vienen EN MAYÚSCULAS; se muestran sin tocar.
+- Las imágenes de ficha son miniaturas de Google Drive (`drive.google.com/thumbnail`). Se
+  cargan con `<img>` normal y, si fallan, se ocultan.
+- Las fichas en imagen mencionan "Reserva con 100 USD", pero ese dato no está en el JSON.
+
+## Supuestos (no vienen del JSON)
+
+- **Cuotas** (`lib/cuotas.ts`): el precio de lista se divide en cuotas mensuales iguales, sin
+  intereses, matrícula ni valor de reserva. Opciones: 3, 6, 9, 12… hasta la duración del
+  programa. El cliente pidió (2026-12-01) quitar el pago de contado del simulador y mostrar
+  el valor por día (por defecto) y por semana, nunca por mes; el número de cuotas se elige
+  en una lista arriba a la derecha de la tarjeta y no hay selector de fecha ("calendario"); día y semana son el equivalente de la
+  cuota mensual sobre un año de 365 días / 52 semanas (`equivalente`). Después pidió
+  quitar el precio de contado también de la ficha y de la portada: **el precio de contado y
+  el 25 % de descuento no se muestran en ningún lugar**, aunque siguen en el JSON
+  (`precio_contado_usd`, `descuento_contado_pct`). El primer pago por defecto es
+  `fecha_inicio_programa` (o la de clases); si ya pasó, hoy. **Pendiente de validar con UNEMI
+  el plan de financiamiento real.**
+- **Solo maestrías por iniciar** (pedido del cliente, 2026-12-01): la portada y el panel de
+  área ocultan las que ya empezaron según `fecha_inicio_programa` (si viene vacía, la de
+  clases) comparada con la fecha del navegador (`yaInicio`/`vigentes` en `lib/programas.ts`,
+  hook `components/useHoy.ts`). Sin fecha válida (vacía o el año `0207` de "Relaciones
+  Intermacionales") no se oculta. En el servidor no se filtra, para no fijar la fecha del
+  build. El mapa y el buscador de la ficha siguen mostrando las 68.
+- **Panel de área agrupado por mes** (`agruparPorMes`): orden cronológico con un divisor
+  mínimo (mes, año tenue y línea fina); sin fecha van al final en "Fecha por confirmar". La
+  fecha "Inicia" de cada tarjeta es la misma que agrupa (`fechaInicio`: programa, o clases).
+- **Horas de clase**: se calculan leyendo el texto libre de `horario` (`parseHorario`). Se
+  asume que el horario se repite todas las semanas.
+- **Horas de estudio** (`lib/estudio.ts`, `NIVELES`): horas diarias por tu cuenta, además de
+  las clases — Esencial 1 h, Recomendado 2 h, A fondo 4 h (pedido del cliente, dic. 2026). Es
+  una guía, no un dato oficial. Sin horario publicado se asumen 10 h de clase.
+- **Jornada de trabajo**: la elige el usuario con cuatro selectores (primer día, último día,
+  entrada y salida, cada 30 min entre 05h00 y 23h00) o marca "No trabajo". Si el último día
+  es anterior al primero, la jornada cruza el domingo. No se admiten turnos nocturnos.
+- **Reparto de la semana**: estudio por tu cuenta solo de lunes a viernes (pedido del cliente,
+  dic. 2026); el fin de semana queda libre. Nunca dentro del trabajo (1 h 30 de margen) ni de
+  clases (30 min); con trabajo, el hueco va de 07h00 a 22h30 (cabe A fondo con 08h00–17h00).
+  Sesiones de 2 h si hay más de un hueco, empezando por el más amplio. En días con clases se
+  estudia lo que quepa sin avisar; solo se avisa lo que falta en días sin clases.
+
+## Técnica
+
+- Next.js 16 (App Router) + React 19 + TypeScript, CSS plano. Única dependencia extra:
+  `d3-interpolate` para la curva del zoom.
+- La vista previa del navegador de Claude se lanza desde `../.claude/launch.json`
+  (configuración `maestrias-unemi`); hay una copia en `.claude/launch.json` para cuando la
+  sesión se abre directamente en `maestrias_unemi/`.
+- ESLint trae las reglas de React Compiler: no permite `setState` síncrono dentro de un
+  `useEffect` ni `useMemo` con dependencias que puedan mutar.
