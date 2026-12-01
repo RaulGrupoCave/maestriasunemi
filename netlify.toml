@@ -1,0 +1,8 @@
+# La app Next.js vive en la subcarpeta maestrias_unemi/.
+[build]
+  base = "maestrias_unemi"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
