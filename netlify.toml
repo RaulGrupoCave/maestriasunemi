@@ -1,7 +1,9 @@
-# La app Next.js vive en la subcarpeta maestrias_unemi/.
+# La app Next.js vive en la subcarpeta maestrias_unemi/ y se exporta estática
+# (output: "export" en next.config.ts), así que Netlify publica out/ tal cual.
 [build]
   base = "maestrias_unemi"
   command = "npm run build"
+  publish = "out"
 
 [build.environment]
   NODE_VERSION = "22"

@@ -98,3 +98,8 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   sesión se abre directamente en `maestrias_unemi/`.
 - ESLint trae las reglas de React Compiler: no permite `setState` síncrono dentro de un
   `useEffect` ni `useMemo` con dependencias que puedan mutar.
+- **Despliegue en Netlify** (sitio `maestriasunemi`, enlazado a GitHub `RaulGrupoCave/maestriasunemi`,
+  rama `main`): `../netlify.toml` fija `base = "maestrias_unemi"` y `publish = "out"`. La app se
+  exporta estática (`output: "export"` en `next.config.ts`); por eso se quitaron
+  `cacheComponents` y `partialPrefetching`, que activan PPR y no son compatibles con export.
+  Sin export, Netlify publicaba la carpeta de build en bruto y el sitio daba 404.
