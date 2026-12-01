@@ -16,7 +16,7 @@ export default function Hero({ visible, onArea }: Props) {
     <section className={`capa hero ${visible ? "visible" : ""}`} inert={!visible}>
       <p className="hero-sobre">Universidad Estatal de Milagro</p>
       <h1>
-        Postgrado <em>UNEMI</em>
+        Posgrado <em>UNEMI</em>
       </h1>
       <p className="hero-bajada">
         {lista.length} maestrías en {AREAS.length} áreas. Elige un área para ver sus maestrías,
