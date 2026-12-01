@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "maestrias-unemi", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "maestrias_unemi", "run", "dev"], "port": 3000 }
+  ]
+}
