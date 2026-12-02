@@ -1,17 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Playwrite_CO } from "next/font/google";
+import { Bricolage_Grotesque, Montserrat } from "next/font/google";
 import "./globals.css";
 
-// Una sola familia para títulos y texto: el eje de ancho (wdth) da los títulos condensados y
-// el tamaño óptico (opsz) ajusta el dibujo de la letra entre el texto y los títulos grandes.
-const titulos = Bricolage_Grotesque({
-  variable: "--font-titulos",
+// Títulos y notas: Montserrat (pedido del cliente, 2026-12-02).
+const titulos = Montserrat({ variable: "--font-titulos", subsets: ["latin"] });
+// Texto corrido: Bricolage Grotesque; el tamaño óptico (opsz) afina la letra pequeña.
+const texto = Bricolage_Grotesque({
+  variable: "--font-texto",
   subsets: ["latin"],
-  axes: ["opsz", "wdth"],
+  axes: ["opsz"],
 });
-// Letra corrida escolar (modelo de Colombia): las notas "a mano" de la página. No publica
-// subconjuntos, así que no admite `subsets` ni precarga.
-const mano = Playwrite_CO({ variable: "--font-mano", display: "swap" });
 
 const titulo = "Postgrado UNEMI · Elige tu maestría";
 const descripcion =
@@ -49,7 +47,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${titulos.variable} ${mano.variable}`}>
+    <html lang="es" className={`${titulos.variable} ${texto.variable}`}>
       <body>{children}</body>
     </html>
   );

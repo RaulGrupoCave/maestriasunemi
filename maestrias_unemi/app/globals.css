@@ -16,11 +16,9 @@
   --sobre: var(--papel);
   --realce: var(--naranja);
   --sombra: var(--naranja);
-  /* Una sola familia: Bricolage Grotesque. Los títulos grandes la usan condensada. */
+  /* Títulos y notas en Montserrat; el texto corrido en Bricolage Grotesque. */
   --titulos: var(--font-titulos), system-ui, sans-serif;
-  --texto: var(--font-titulos), system-ui, sans-serif;
-  --mano: var(--font-mano), "Segoe Script", cursive;
-  --estrecho: 78%;
+  --texto: var(--font-texto), system-ui, sans-serif;
   /* Alto de la franja fija con el logo; las capas empiezan debajo de ella. */
   --alto-marca: 60px;
   color-scheme: light;
@@ -63,13 +61,14 @@ a {
   outline-offset: 3px;
 }
 
-/* ---------- La mano: letra corrida y trazos de marcador ---------- */
+/* ---------- Notas y trazos de marcador ---------- */
 
-/* Notas escritas a mano. Siempre en tinta azul: el naranja no da contraste como texto. */
-.mano {
-  font-family: var(--mano);
-  font-weight: 400;
-  letter-spacing: 0;
+/* Notas cortas que acompañan a los trazos. Siempre en tinta azul: el naranja no da
+   contraste como texto. */
+.nota {
+  font-family: var(--titulos);
+  font-weight: 600;
+  letter-spacing: -0.005em;
 }
 
 .trazo {
@@ -146,8 +145,7 @@ a {
   transform: translate(-50%, -100%);
   font-family: var(--titulos);
   font-weight: 800;
-  font-stretch: var(--estrecho);
-  font-size: 150px;
+  font-size: 124px;
   letter-spacing: -0.03em;
   line-height: 1;
   white-space: nowrap;
@@ -287,12 +285,11 @@ a {
 .hero h1 {
   margin: 0;
   font-family: var(--titulos);
-  font-weight: 800;
-  font-stretch: var(--estrecho);
+  font-weight: 700;
   color: var(--unemi);
-  font-size: clamp(2.7rem, 8vw, 5.6rem);
-  line-height: 0.94;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.1rem, 5.4vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -304,14 +301,14 @@ a {
   text-wrap: pretty;
 }
 
-/* Nota a mano con la flecha que baja hacia las tarjetas. */
+/* Nota con la flecha de marcador que baja hacia las tarjetas. */
 .hero-nota {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   margin: clamp(18px, 3vw, 28px) 0 0;
   color: var(--tinta);
-  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
   line-height: 1.5;
 }
 
@@ -319,7 +316,7 @@ a {
   flex: none;
   width: 52px;
   height: 40px;
-  margin-top: 0.55em;
+  margin-top: 0.4em;
 }
 
 /* La flecha espera a que la portada termine de entrar. */
@@ -407,11 +404,10 @@ a {
 
 .area-nombre {
   font-family: var(--titulos);
-  font-size: 1.4rem;
-  font-weight: 800;
-  font-stretch: 86%;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-size: 1.16rem;
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
 }
 
 /* Conteo y precio en una fila pegada al fondo: todas las tarjetas quedan niveladas
@@ -491,19 +487,17 @@ a {
 .panel-area h2 {
   margin: 26px 0 18px;
   font-family: var(--titulos);
-  font-size: clamp(2.4rem, 6.4vw, 4.4rem);
-  font-weight: 800;
-  font-stretch: var(--estrecho);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.9rem, 4.6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
   color: var(--tinta);
 }
 
 .panel-area h2 small {
   display: block;
   margin-bottom: 6px;
-  font-size: clamp(1.05rem, 2vw, 1.3rem);
-  font-stretch: 100%;
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
   line-height: 1.5;
   color: var(--tinta);
 }
@@ -548,12 +542,6 @@ a {
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-}
-
-/* El mes va escrito a mano, como en una agenda. */
-.mes-nombre {
-  font-size: 1.2rem;
-  line-height: 1.6;
 }
 
 .mes-anio {
@@ -692,11 +680,16 @@ a {
   border-top: 1px solid var(--linea);
 }
 
+/* El precio va en una pastilla gris azulada: se distingue sin competir con el nombre. */
 .carrera-precio {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e6ecef;
   font-family: var(--titulos);
-  font-size: 1.25rem;
-  font-weight: 800;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--tinta);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Se ve como un enlace de texto, pero sigue siendo un <button>. */
@@ -1058,14 +1051,13 @@ a {
 }
 
 .ficha-cabecera h1 {
-  max-width: 22ch;
+  max-width: 24ch;
   margin: 14px 0 0;
   font-family: var(--titulos);
-  font-weight: 800;
-  font-size: clamp(2rem, 5.2vw, 3.9rem);
-  line-height: 1.04;
-  font-stretch: var(--estrecho);
-  letter-spacing: -0.025em;
+  font-weight: 700;
+  font-size: clamp(1.65rem, 3.9vw, 2.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   text-wrap: balance;
   color: var(--sobre);
 }
@@ -1453,18 +1445,17 @@ a {
   justify-self: start;
   padding: 0.12em 0.22em 0.16em 0.12em;
   font-family: var(--titulos);
-  font-size: clamp(2.8rem, 7vw, 4.4rem);
-  font-weight: 800;
-  font-stretch: 84%;
+  font-size: clamp(2.4rem, 6vw, 3.7rem);
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   color: var(--tinta);
   font-variant-numeric: tabular-nums;
 }
 
-/* "Pagarías por día": la pregunta que se hace quien mira el precio, escrita a mano. */
-.resumen .principal .mano {
-  font-size: 1.05rem;
+/* "Pagarías por día": la pregunta que se hace quien mira el precio. */
+.resumen .principal .nota {
+  font-size: 0.95rem;
   line-height: 1.6;
   color: var(--tinta);
 }

@@ -40,9 +40,10 @@ estudiarla sin dejar su trabajo.
   puntos por maestría y precio "Desde" en cada área, filtro por modalidad en el panel de
   área, valor animado y barra de cuotas en el simulador, títulos en Bricolage Grotesque.
 
-- [x] Paleta de marca y "más humanidad" (2026-12-02): papel, azul, naranja y ámbar; letra
-  corrida para las notas, garabato por área, trazos de marcador y tarjetas como recortes de
-  papel. Los puntos por maestría de las tarjetas de área se cambiaron por el garabato.
+- [x] Paleta de marca y "más humanidad" (2026-12-02): papel, azul, naranja y ámbar;
+  garabato por área, trazos de marcador y tarjetas como recortes de papel. Los puntos por
+  maestría de las tarjetas de área se cambiaron por el garabato. Títulos y notas en
+  Montserrat y precio discreto en las tarjetas de maestría (ajustes del cliente, mismo día).
 
 ## Pendiente — necesita respuesta del cliente
 

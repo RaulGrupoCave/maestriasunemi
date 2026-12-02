@@ -29,12 +29,14 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   - Portada: el título pasó de "Posgrado UNEMI" a la pregunta "¿Qué quieres estudiar?"
     (las tarjetas de área son las respuestas); el nombre va al inicio de la bajada. Se
     quitaron los puntos por maestría de las tarjetas: en su lugar va el garabato del área.
-  - Tipografía: Bricolage Grotesque para todo (antes Inter en el texto), condensada en los
-    títulos grandes con su eje de ancho. Tiene cifras tabulares (comprobado en el navegador).
-    Las notas a mano van en Playwrite CO, la letra corrida del modelo escolar de Colombia
-    (no hay versión de Ecuador); se eligió frente a Caveat, Kalam y Grape Nuts por ser la
-    letra que se aprende en la escuela en la región. Siguen siendo propuesta: no hay manual
-    de marca en el repositorio.
+  - Tipografía: **títulos y notas cortas en Montserrat** (pedido del cliente el 2026-12-02,
+    tras ver la primera versión: pidió cambiar la letra cursiva — era Playwrite CO — por
+    Montserrat y un título de portada "más minimalista" que la Bricolage condensada en peso
+    800; Montserrat para los títulos fue elección propia). El texto corrido sigue en
+    Bricolage Grotesque (antes Inter); el cliente no ha opinado sobre él.
+  - Precio en las tarjetas de maestría del panel de área: el cliente pidió resaltarlo de
+    forma menos llamativa (era 1,25 rem en peso 800). Ahora va en una pastilla gris azulada,
+    a 0,95 rem y peso 600.
   - Las tarjetas son "recortes de papel": borde de tinta y sombra plena desplazada, sin
     difuminar. En la ficha solo el simulador lleva esa sombra, para que destaque.
   - El valor por día o por semana del simulador va rodeado con un círculo de marcador que se

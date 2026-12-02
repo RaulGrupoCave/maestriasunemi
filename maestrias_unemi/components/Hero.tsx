@@ -28,9 +28,9 @@ export default function Hero({ visible, onArea, onAsomar }: Props) {
           Posgrado UNEMI tiene {lista.length} maestrías por iniciar. Abre la que te interese y
           mira al instante cuánto pagarías en cuotas.
         </p>
-        {/* Nota a mano: dice por dónde se empieza. */}
+        {/* Nota con flecha: dice por dónde se empieza. */}
         <p className="hero-nota">
-          <span className="mano">Elige un área para empezar</span>
+          <span className="nota">Elige un área para empezar</span>
           <Flecha />
         </p>
 

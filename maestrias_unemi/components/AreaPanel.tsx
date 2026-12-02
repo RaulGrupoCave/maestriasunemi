@@ -59,7 +59,7 @@ export default function AreaPanel({ area, visible, onVolver, onInicio, onElegir 
           <span aria-hidden="true">←</span> Todas las áreas
         </button>
         <h2>
-          <small className="mano">Maestrías en</small>{" "}
+          <small className="nota">Maestrías en</small>{" "}
           <span className="area-titulo">
             {area.corto}
             <Subrayado />
@@ -91,7 +91,7 @@ export default function AreaPanel({ area, visible, onVolver, onInicio, onElegir 
           {agruparPorMes(mostrados).map((g) => (
             <section key={g.clave} className="mes-grupo" aria-label={`${g.mes} ${g.anio}`.trim()}>
               <h3 className="mes-divisor">
-                <span className="mes-nombre mano">{g.mes}</span>
+                <span className="mes-nombre">{g.mes}</span>
                 {g.anio && <span className="mes-anio">{g.anio}</span>}
               </h3>
               <div className="carreras-grid">

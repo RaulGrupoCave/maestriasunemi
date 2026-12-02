@@ -125,7 +125,7 @@ export default function CuotasSimulator({ programa: p }: { programa: Programa })
 
       <div className="resumen">
         <div className="principal">
-          <span className="mano">{actual.titulo}</span>
+          <span className="nota">{actual.titulo}</span>
           {/* La cifra que importa va rodeada con marcador; el trazo se repite al cambiar
               el periodo o el número de cuotas. */}
           <strong>

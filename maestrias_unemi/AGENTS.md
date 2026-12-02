@@ -76,10 +76,12 @@ npm run datos    # copia ../datos/maestrias.json a data/maestrias.json
   que va encima del color de un área usa `--sobre` (lo fija `varsDeArea` en
   `lib/programas.ts` junto con `--c`, `--realce`, `--sombra` y `--pulsado`): no escribas
   `color: #fff` sobre `var(--c)` ni `color: var(--c)` sobre papel.
-- **La mano.** La personalidad sale de tres recursos, usados con medida: la letra corrida
-  (clase `.mano`, Playwrite CO) para notas cortas, los trazos de marcador de `Trazos.tsx` y
-  los recortes de papel (borde de tinta y sombra plena, sin difuminar). Una sola familia para
-  lo demás: Bricolage Grotesque, condensada (`--estrecho`) en los títulos grandes.
+- **La mano.** La personalidad sale de los trazos de marcador de `Trazos.tsx` y de los
+  recortes de papel (borde de tinta y sombra plena, sin difuminar), usados con medida. Nada
+  de letra cursiva ni de títulos condensados (el cliente los descartó): títulos y notas
+  cortas (clase `.nota`) van en Montserrat; el texto corrido, en Bricolage Grotesque.
+- **El precio en las tarjetas de maestría va discreto** (pastilla gris azulada, mismo tamaño
+  que el texto): el cliente pidió que no llame tanto la atención.
 - **Movimiento reducido:** respeta `prefers-reduced-motion` (ya lo hacen el vuelo y la deriva).
 - **Lógica pura en `lib/`**, sin React, para poder probarla sola. Si cambias el parser de
   horarios, compruébalo contra todos los valores distintos de `horario` del JSON.
