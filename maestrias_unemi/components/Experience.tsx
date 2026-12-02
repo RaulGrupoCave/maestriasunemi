@@ -83,6 +83,10 @@ export default function Experience() {
   const camara = useRef<Camara>({ ...CENTRO, w: 4000, rot: 0 });
   const raf = useRef(0);
   const vistaRef = useRef<Vista>(INICIO);
+  /** Inclinación de la cámara hacia el área que se señala en la portada (objetivo y valor
+   *  suavizado). Se suma a la deriva; no pasa por el estado de React. */
+  const asomoObjetivo = useRef({ x: 0, y: 0, k: 0 });
+  const asomo = useRef({ x: 0, y: 0, k: 0 });
 
   const pintar = useCallback(() => {
     const el = mundo.current;
@@ -106,10 +110,15 @@ export default function Experience() {
       const paso = (ahora: number) => {
         const t = (ahora - t0) / 1000;
         const entrada = Math.min(1, t / 3);
+        const a = asomo.current;
+        const o = asomoObjetivo.current;
+        a.x += (o.x - a.x) * 0.05;
+        a.y += (o.y - a.y) * 0.05;
+        a.k += (o.k - a.k) * 0.05;
         camara.current = {
-          x: base.x + entrada * amplitud * 70 * Math.sin(t / 9),
-          y: base.y + entrada * amplitud * 45 * Math.sin(t / 7),
-          w: base.w * (1 + entrada * 0.025 * Math.sin(t / 11)),
+          x: base.x + a.x + entrada * amplitud * 70 * Math.sin(t / 9),
+          y: base.y + a.y + entrada * amplitud * 45 * Math.sin(t / 7),
+          w: base.w * (1 - a.k) * (1 + entrada * 0.025 * Math.sin(t / 11)),
           rot: base.rot + entrada * 1.2 * Math.sin(t / 13),
         };
         pintar();
@@ -155,6 +164,10 @@ export default function Experience() {
     (v: Vista) => {
       if (clave(v) === clave(vistaRef.current)) return;
       vistaRef.current = v;
+      // Al salir de la portada se suelta el área señalada.
+      asomoObjetivo.current = { x: 0, y: 0, k: 0 };
+      asomo.current = { x: 0, y: 0, k: 0 };
+      escena.current?.removeAttribute("data-asoma");
       setLlegada(false);
       setVista(v);
       if (v.tipo === "programa") {
@@ -179,6 +192,28 @@ export default function Experience() {
     },
     [irA],
   );
+
+  /**
+   * Portada: al señalar un área (cursor o foco) sus burbujas se encienden, las demás se
+   * apagan y la cámara se inclina hacia ella. Escribe en el DOM, sin re-render.
+   */
+  const asomar = useCallback((indice: number | null) => {
+    if (vistaRef.current.tipo !== "inicio") return;
+    const el = escena.current;
+    if (indice === null) {
+      asomoObjetivo.current = { x: 0, y: 0, k: 0 };
+      el?.removeAttribute("data-asoma");
+      return;
+    }
+    el?.setAttribute("data-asoma", String(indice));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const a = AREAS[indice];
+    asomoObjetivo.current = {
+      x: (a.cx - CENTRO.x) * 0.36,
+      y: (a.cy - CENTRO.y) * 0.36,
+      k: 0.1,
+    };
+  }, []);
 
   /** Sube un nivel: maestría → su área → portada. */
   const subir = useCallback(() => {
@@ -232,9 +267,10 @@ export default function Experience() {
     <main ref={escena} className={`escena ${enMapa ? "en-mapa" : "en-programa"}`}>
       <div className="lienzo" aria-hidden="true">
         <div className="mundo" ref={mundo}>
-          {AREAS.map((a) => (
+          {AREAS.map((a, i) => (
             <div
               key={a.nombre}
+              data-area={i}
               className="grupo-titulo"
               style={{ left: a.cx, top: a.cy - radioGrupo(a) - 70, color: a.color }}
             >
@@ -244,6 +280,7 @@ export default function Experience() {
           {NODOS.map((n) => (
             <div
               key={n.programa.id}
+              data-area={AREAS.indexOf(n.area)}
               className={`nodo ${programa?.id === n.programa.id ? "activo" : ""}`}
               style={{ left: n.x, top: n.y, ["--c" as string]: n.area.color }}
             >
@@ -253,7 +290,11 @@ export default function Experience() {
         </div>
       </div>
 
-      <Hero visible={vista.tipo === "inicio"} onArea={(area) => elegir({ tipo: "area", area })} />
+      <Hero
+        visible={vista.tipo === "inicio"}
+        onArea={(area) => elegir({ tipo: "area", area })}
+        onAsomar={asomar}
+      />
 
       {AREAS.map((a, i) => (
         <AreaPanel

@@ -36,6 +36,9 @@ estudiarla sin dejar su trabajo.
   chat con el mensaje de inscripción ya escrito.
 - [x] Logo de UNEMI (`public/logo.svg`) en las tres vistas; en el área y en la ficha va sobre
   el botón de volver, alineado con el texto. Al tocarlo vuelve a la portada.
+- [x] Rediseño interactivo (2026-12-02): el mapa responde a la tarjeta de área señalada,
+  puntos por maestría y precio "Desde" en cada área, filtro por modalidad en el panel de
+  área, valor animado y barra de cuotas en el simulador, títulos en Bricolage Grotesque.
 
 ## Pendiente — necesita respuesta del cliente
 

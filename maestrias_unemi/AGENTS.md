@@ -60,8 +60,11 @@ npm run datos    # copia ../datos/maestrias.json a data/maestrias.json
   sensación Prezi de alejar, desplazar y acercar. No lo reemplaces por una transición CSS.
 - **El desenfoque va en `.lienzo`, no en `.mundo`.** Si se aplica al elemento escalado, el
   radio del blur se multiplica por el zoom.
-- **El fondo de `.ficha` debe ser igual al relleno de `.nodo`** (`color-mix` de `--c` al 14 %
-  sobre blanco). Esa igualdad es lo que hace que la ficha parezca estar dentro de la burbuja.
+- **El fondo de `.ficha` debe ser igual al relleno de `.nodo`** (el color del área, `--c`, sólido).
+  Esa igualdad es lo que hace que la ficha parezca estar dentro de la burbuja. Lo que va
+  directo sobre ese fondo (cabecera y pie de la ficha) es blanco; el resto va en tarjetas blancas.
+- **Colores sólidos, poca transparencia** (pedido del cliente): tarjetas y barras opacas, sin
+  `backdrop-filter`; el color de área se usa pleno, no en tintes pastel.
 - **Tema claro.** Fondo claro y texto oscuro. El color de UNEMI es `#042e46` (`--unemi`); es
   también el color del texto. Los colores de área (`AREAS` en `lib/programas.ts`) deben dar
   contraste suficiente con texto blanco encima, porque se usan como relleno de botones.

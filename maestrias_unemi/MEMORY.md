@@ -15,8 +15,27 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   tecla Escape suben un nivel (maestría → área → portada).
 - Tema claro: fondo claro y letras oscuras. **El color de UNEMI es `#042e46`** (indicado por
   el cliente el 2026-12-01; la primera versión era oscura y se descartó). Los colores de área
-  y las tipografías (Sora + Inter) siguen siendo una propuesta: no hay logo ni manual de marca
+  y las tipografías (Bricolage Grotesque para títulos desde el 2026-12-02, antes Sora; Inter
+  para el texto) siguen siendo una propuesta: no hay logo ni manual de marca
   en el repositorio.
+- **Colores fuertes** (pedido del cliente, 2026-12-02): menos transparencia y colores plenos.
+  Burbujas, tarjetas de área y fondo de la ficha usan el color del área sólido con texto
+  blanco; las tarjetas de maestría y la barra de la ficha son blancas opacas (la barra queda
+  blanca porque el logo es azul oscuro y no se lee sobre el color). El velo del panel de área
+  (80 %) se mantiene: sin él el texto no se lee sobre el mapa. En la portada el cliente pidió
+  quitar la transparencia: ya no hay velo; el contenido va en un panel blanco opaco
+  (`.hero-caja`) y la franja del logo también es blanca opaca.
+- **Rediseño interactivo** (2026-12-02, pedido "más interactivo y estético"; decisiones
+  propias, sin validar con el cliente):
+  - Portada: al señalar una tarjeta de área (cursor o foco) su grupo del mapa se enciende, los
+    otros se apagan y la cámara se inclina hacia él (`asomar` en `Experience.tsx`, atributo
+    `data-asoma` en `.escena`; la inclinación se suma a la deriva sin pasar por React). Las
+    otras tarjetas **no** se atenúan: el cliente pidió colores plenos.
+  - Cada tarjeta de área muestra un punto por maestría por iniciar y el precio más bajo
+    ("Desde $…"). Se quitaron la flecha, el emoji y el rótulo en mayúsculas de la portada.
+  - Panel de área: filtro por modalidad (solo si el área tiene más de una).
+  - Simulador: el valor principal se anima al cambiar (`useNumeroAnimado`) y hay una barra
+    con un tramo por cuota. Ninguno de los dos muestra el valor mensual.
 - La selección es en dos pasos con tarjetas: primero un grid de áreas y luego el grid de
   maestrías del área. Al elegir área la cámara hace zoom al grupo pero el mapa sigue
   desenfocado; solo se enfoca al entrar a una maestría. El cliente pidió esto porque el

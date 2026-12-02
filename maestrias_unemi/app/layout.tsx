@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 
-const titulos = Sora({ variable: "--font-titulos", subsets: ["latin"] });
+const titulos = Bricolage_Grotesque({ variable: "--font-titulos", subsets: ["latin"] });
 const texto = Inter({ variable: "--font-texto", subsets: ["latin"] });
 
 export const metadata: Metadata = {

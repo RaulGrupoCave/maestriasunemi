@@ -9,6 +9,7 @@ import {
   mesesDuracion,
   parseFecha,
 } from "@/lib/programas";
+import { useNumeroAnimado } from "./useNumeroAnimado";
 
 /** Primer pago: el inicio del programa (o de clases); si ya pasó, hoy. */
 function primerPago(p: Programa): Date {
@@ -35,6 +36,7 @@ export default function CuotasSimulator({ programa: p }: { programa: Programa })
   const ultima = plan.cuotas[plan.cuotas.length - 1];
   const mensual = plan.cuotas[0].monto;
   const actual = PERIODOS.find((x) => x.id === periodo)!;
+  const principal = useNumeroAnimado(equivalente(mensual, periodo));
 
   return (
     <section className="bloque simulador">
@@ -73,7 +75,7 @@ export default function CuotasSimulator({ programa: p }: { programa: Programa })
       <div className="resumen">
         <div className="principal">
           <span>{actual.titulo}</span>
-          <strong>{dinero(equivalente(mensual, periodo))}</strong>
+          <strong>{dinero(principal)}</strong>
         </div>
         {PERIODOS.filter((x) => x.id !== periodo).map((x) => (
           <div key={x.id}>
@@ -90,7 +92,23 @@ export default function CuotasSimulator({ programa: p }: { programa: Programa })
           <b>{fechaCorta(ultima.fecha)}</b>
         </div>
       </div>
-      
+
+      {/* Una barra por cuota, de la primera a la última fecha. */}
+      <div className="cuotas-linea">
+        <ol className="cuotas-barra" key={cuotas} aria-hidden="true">
+          {plan.cuotas.map((c) => (
+            <li
+              key={c.numero}
+              style={{ ["--i" as string]: c.numero - 1 }}
+              title={`Cuota ${c.numero}: ${fechaCorta(c.fecha)}`}
+            />
+          ))}
+        </ol>
+        <div className="cuotas-extremos">
+          <span>Primer pago {fechaCorta(plan.cuotas[0].fecha)}</span>
+          <span>{cuotas} cuotas</span>
+        </div>
+      </div>
 
       <details className="tabla-pagos">
         <summary>Ver el detalle de fechas y saldos</summary>
