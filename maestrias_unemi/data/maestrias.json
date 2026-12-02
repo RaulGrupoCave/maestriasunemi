@@ -7,6 +7,7 @@
       "id": 1,
       "nombre": "Maestría en Biotecnología",
       "area": "Ciencias e Ingeniería",
+      "de_que_trata": "Aplica la biotecnología a procesos biológicos, productivos y de investigación, con enfoque en innovación, sostenibilidad y solución de problemas del sector público y privado.",
       "modalidad": "Presencial",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2026-11-27",
@@ -41,6 +42,7 @@
       "id": 2,
       "nombre": "Maestría en Ingeniería en Software con Mención en Sistemas Inteligentes e Intensivos en Datos",
       "area": "Ciencias e Ingeniería",
+      "de_que_trata": "Diseña y desarrolla sistemas de software inteligentes e intensivos en datos, aplicando ingeniería de software, analítica y buenas prácticas para construir soluciones robustas y escalables.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-02-12",
@@ -72,6 +74,7 @@
       "id": 3,
       "nombre": "Maestría en Arquitectura con Mención en Desarrollo Urbanístico y Ordenamiento Territorial",
       "area": "Ciencias e Ingeniería",
+      "de_que_trata": "Planifica y gestiona el desarrollo urbano y el ordenamiento del territorio con criterios técnicos, sostenibles y normativos para ciudades y regiones más ordenadas y resilientes.",
       "modalidad": "Presencial",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-03-12",
@@ -105,6 +108,7 @@
       "id": 4,
       "nombre": "Maestría en Ciencia y Tecnología de Alimentos",
       "area": "Ciencias e Ingeniería",
+      "de_que_trata": "Profundiza en la ciencia y la tecnología de los alimentos para mejorar procesos, calidad e inocuidad, e impulsar la innovación en la industria alimentaria.",
       "modalidad": "Presencial",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-03-13",
@@ -138,6 +142,7 @@
       "id": 5,
       "nombre": "Maestría en Agroindustria con Mención en Gestión de Calidad y Seguridad Alimentaria",
       "area": "Ciencias e Ingeniería",
+      "de_que_trata": "Gestiona la calidad y la seguridad alimentaria en la agroindustria, aplicando normativa, control de procesos y mejora continua a lo largo de la cadena productiva.",
       "modalidad": "Presencial",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-04-24",
@@ -171,6 +176,7 @@
       "id": 6,
       "nombre": "Maestría en Química",
       "area": "Ciencias e Ingeniería",
+      "de_que_trata": "Fortalece tus bases en química y aplícalas en investigación, análisis y procesos de laboratorio e industria, con rigor científico y enfoque en innovación.",
       "modalidad": "Presencial",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-05-08",
@@ -208,6 +214,7 @@
       "id": 7,
       "nombre": "Maestría en Tecnologías de la Información con Mención en Transformación Digital e Innovación",
       "area": "Ciencias e Ingeniería",
+      "de_que_trata": "Lidera la transformación digital de las organizaciones con tecnologías de la información, innovación y gestión del cambio para crear soluciones que generen valor.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-06-11",
@@ -241,6 +248,7 @@
       "id": 8,
       "nombre": "Maestría en Mantenimiento Industrial",
       "area": "Ciencias e Ingeniería",
+      "de_que_trata": "Planifica, gestiona y optimiza el mantenimiento de equipos e instalaciones industriales para aumentar su disponibilidad, seguridad y eficiencia operativa.",
       "modalidad": "Presencial",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-06-11",
@@ -277,6 +285,7 @@
       "id": 9,
       "nombre": "Maestría en Derechos Humanos con Mención en Sistemas Internacionales de Protección",
       "area": "Derecho",
+      "de_que_trata": "Analiza y aplica los sistemas internacionales de protección de los derechos humanos para defender, promover y hacer exigibles los derechos de las personas.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2026-11-09",
@@ -314,6 +323,7 @@
       "id": 10,
       "nombre": "Maestría en Contratación Pública",
       "area": "Derecho",
+      "de_que_trata": "Domina la normativa y los procedimientos de la contratación pública para planificar, ejecutar y controlar compras estatales con legalidad, transparencia y eficiencia.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-02-15",
@@ -347,6 +357,7 @@
       "id": 11,
       "nombre": "Maestría en Derecho con Mención en Derecho Procesal Penal",
       "area": "Derecho",
+      "de_que_trata": "Profundiza en el proceso penal, sus garantías y etapas, y fortalece tu argumentación jurídica para litigar y resolver con rigor técnico y respeto al debido proceso.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-03-29",
@@ -385,6 +396,7 @@
       "id": 12,
       "nombre": "Maestría en Derecho con Mención en Derecho Procesal Constitucional",
       "area": "Derecho",
+      "de_que_trata": "Estudia las garantías jurisdiccionales y el proceso constitucional para defender derechos y fortalecer tu litigio y tu argumentación en materia constitucional.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-03-29",
@@ -422,6 +434,7 @@
       "id": 13,
       "nombre": "Maestría Derecho con Mención en Derecho Penal y Criminología",
       "area": "Derecho",
+      "de_que_trata": "Analiza el delito, la política criminal y la criminología con enfoque jurídico y científico para actuar con solvencia en la investigación, el litigio y la justicia penal.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-03-29",
@@ -453,6 +466,7 @@
       "id": 14,
       "nombre": "Maestría en Criminalística y Ciencias Forenses",
       "area": "Derecho",
+      "de_que_trata": "Aplica la criminalística y las ciencias forenses a la investigación de delitos, con rigor en la evidencia, la cadena de custodia y la peritación técnica.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-03-29",
@@ -486,6 +500,7 @@
       "id": 15,
       "nombre": "Maestría en Derecho Digital con Mención en Tecnologías Jurídicas",
       "area": "Derecho",
+      "de_que_trata": "Integra el derecho con las tecnologías jurídicas para abordar los desafíos legales del entorno digital: datos, contratos electrónicos, ciberseguridad e innovación legal.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-03-29",
@@ -517,6 +532,7 @@
       "id": 16,
       "nombre": "Maestría en Derecho Notarial y Registral",
       "area": "Derecho",
+      "de_que_trata": "Especialízate en la función notarial y el sistema registral para brindar seguridad jurídica en actos, contratos y registros con solvencia normativa y técnica.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-04-05",
@@ -548,6 +564,7 @@
       "id": 17,
       "nombre": "Maestría en Enseñanza del Español como Lengua Extranjera",
       "area": "Educación",
+      "de_que_trata": "Forma tu práctica docente en la enseñanza del español a hablantes de otras lenguas, con enfoques didácticos, interculturales y recursos tecnológicos actuales.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "",
@@ -579,6 +596,7 @@
       "id": 18,
       "nombre": "Maestría en Andragogía y Educación de Jóvenes y Adultos",
       "area": "Educación",
+      "de_que_trata": "Diseña, gestiona y evalúa procesos de aprendizaje con jóvenes y adultos, aplicando principios de la andragogía, metodologías activas y educación a lo largo de la vida.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2026-09-25",
@@ -610,6 +628,7 @@
       "id": 19,
       "nombre": "Maestría en Educación Básica con Mención en Educación Socioemocional",
       "area": "Educación",
+      "de_que_trata": "Fortalece la educación básica con foco en el desarrollo socioemocional, integrando estrategias pedagógicas para el bienestar, la convivencia y el aprendizaje de los estudiantes.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2026-09-25",
@@ -641,6 +660,7 @@
       "id": 20,
       "nombre": "Maestría en Educación Básica",
       "area": "Educación",
+      "de_que_trata": "Renueva tu práctica docente en educación básica con metodologías activas, evaluación del aprendizaje, uso de tecnología y una base pedagógica sólida.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-01-11",
@@ -695,6 +715,7 @@
       "id": 21,
       "nombre": "Maestría en Educación Inclusiva con Mención en Intervención Psicoeducativa",
       "area": "Educación",
+      "de_que_trata": "Diseña intervenciones psicoeducativas para atender la diversidad y las necesidades educativas específicas, promoviendo aulas inclusivas, equitativas y de calidad.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-01-08",
@@ -729,6 +750,7 @@
       "id": 22,
       "nombre": "Maestría en Educación Mención en Docencia e Investigación en Educación Superior",
       "area": "Educación",
+      "de_que_trata": "Fortalece tu perfil docente e investigador en la educación superior, con metodologías de enseñanza, evaluación, innovación pedagógica y producción académica.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-01-08",
@@ -778,6 +800,7 @@
       "id": 23,
       "nombre": "Maestría en Gestión Educativa con Mención en Organización, Dirección e Innovación de los Centros Educativos",
       "area": "Educación",
+      "de_que_trata": "Dirige y transforma centros educativos con liderazgo, gestión estratégica e innovación para organizar instituciones eficientes y orientadas a la calidad educativa.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-01-08",
@@ -828,6 +851,7 @@
       "id": 24,
       "nombre": "Maestria en Enseñanza de Inglés como Lengua Extranjera",
       "area": "Educación",
+      "de_que_trata": "Perfecciona la enseñanza del inglés como lengua extranjera con metodologías actuales, evaluación del idioma y uso de recursos tecnológicos en el aula.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-01-15",
@@ -876,6 +900,7 @@
       "id": 25,
       "nombre": "Maestría en Educación con Mención en Lingüistica y Literatura Modalidad en Línea",
       "area": "Educación",
+      "de_que_trata": "Profundiza en lingüística y literatura para renovar la enseñanza de la lengua y la lectura, con metodologías activas y una sólida base teórica y pedagógica.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-01-15",
@@ -909,6 +934,7 @@
       "id": 26,
       "nombre": "Maestría en Educación de Bachillerato con Mención en Pedagogía de las Ciencias Sociales",
       "area": "Educación",
+      "de_que_trata": "Renueva la enseñanza de las Ciencias Sociales en el bachillerato con metodologías activas, pensamiento crítico, herramientas tecnológicas y una base pedagógica sólida.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-01-25",
@@ -958,6 +984,7 @@
       "id": 27,
       "nombre": "Maestría en Educación de Bachillerato con Mención en Pedagogía de las Ciencias Naturales",
       "area": "Educación",
+      "de_que_trata": "Renueva la enseñanza de las Ciencias Naturales en el bachillerato con metodologías activas, enfoque experimental, herramientas tecnológicas y una base pedagógica sólida.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-01-25",
@@ -1007,6 +1034,7 @@
       "id": 28,
       "nombre": "Maestría en Educación de Bachillerato con Mención en Pedagogía de la Matemática",
       "area": "Educación",
+      "de_que_trata": "Transforma tu práctica en el aula y la enseñanza de la Matemática con metodologías activas, herramientas tecnológicas y una base pedagógica sólida.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-01-25",
@@ -1050,12 +1078,35 @@
       "ficha_descarga": "https://drive.google.com/uc?export=download&id=1Ot4AC5P5lJ7SZRemZcXbucbHKrVFFTFl",
       "ficha_texto": "Maestría en Educación de Bachillerato con mención en Pedagogía de las Matemáticas ➗📐\n💰 Costo: $2200\n⏳ Duración: 12 meses\n🕒 Horarios: Lunes a jueves: 19h00 a 21h00\n🌐 Modalidad: Virtual\n\n📄 Requisitos:\n✅ Copia de cédula",
       "nombre_original": "MAESTRÍA EN EDUCACIÓN DE BACHILLERATO CON MENCIÓN EN PEDAGOGÍA DE LA MATEMÁTICA",
-      "alertas": []
+      "alertas": [],
+      "malla_curricular": [
+        {
+          "periodo": "Primer periodo",
+          "asignaturas": [
+            "Estrategias tecnopedagógicas en la enseñanza de la Matemática",
+            "Planificación, innovación y gestión del cambio curricular",
+            "Tendencias metodológicas del interaprendizaje en la enseñanza de la Matemática",
+            "Estrategias de evaluación para el aprendizaje",
+            "Diseño de secuencias didácticas para la enseñanza de la Matemática"
+          ]
+        },
+        {
+          "periodo": "Segundo periodo",
+          "asignaturas": [
+            "Precálculo y su didáctica",
+            "Cálculo diferencial e integral y su didáctica",
+            "Geometría y trigonometría y su didáctica",
+            "Probabilidades y estadística y su didáctica",
+            "Seminario de Titulación"
+          ]
+        }
+      ]
     },
     {
       "id": 29,
       "nombre": "Maestría en Inteligencia Artificial para la Educación",
       "area": "Educación",
+      "de_que_trata": "Aplica la inteligencia artificial a la enseñanza y la gestión educativa para personalizar el aprendizaje, optimizar procesos y tomar decisiones con datos.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-02-19",
@@ -1108,6 +1159,7 @@
       "id": 30,
       "nombre": "Maestría en Educación con Mención en Pedagogía en Entornos Digitales",
       "area": "Educación",
+      "de_que_trata": "Diseña, aplica y evalúa experiencias de aprendizaje mediadas por TIC: diseño instruccional, metodologías activas, neuroeducación y evaluación digital.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-02-19",
@@ -1135,12 +1187,35 @@
       "ficha_descarga": "https://drive.google.com/uc?export=download&id=1mYhCLSnTZmnpWgHU2rGFIMiEbW1mIbn6",
       "ficha_texto": "Maestría en Educación con mención en Pedagogía en Entornos Digitales 💻📚\n\nNúmero de resolución Aprobada por el CES:\nRPC-SO-29-No.440-2025\n\n💰 Costo: $2200\n⏳ Duración: 12 meses\n🕒 Horarios: Viernes: de 19:00 a 22:00 Sábados: de 08:00 a 13:00\n🌐 Modalidad: Virtual\n\n📄 Requisitos:\n✅ Copia de cédula",
       "nombre_original": "MAESTRÍA EN EDUCACIÓN CON MENCIÓN EN PEDAGOGÍA EN ENTORNOS DIGITALES",
-      "alertas": []
+      "alertas": [],
+      "malla_curricular": [
+        {
+          "periodo": "Primer periodo",
+          "asignaturas": [
+            "Fundamentos de la educación y transformación digital",
+            "Didáctica y metodologías activas en entornos virtuales",
+            "Diseño instruccional y recursos digitales educativos",
+            "Seminario de Investigación Educativa Aplicada I",
+            "Seminario de Titulación I"
+          ]
+        },
+        {
+          "periodo": "Segundo periodo",
+          "asignaturas": [
+            "Evaluación del aprendizaje en ambientes digitales",
+            "Gestión del aula virtual y plataformas educativas (LMS)",
+            "Innovación y creatividad en la enseñanza mediada por TIC",
+            "Seminario de Investigación Educativa Aplicada II",
+            "Seminario de Titulación II"
+          ]
+        }
+      ]
     },
     {
       "id": 31,
       "nombre": "Maestría en Educación STEAM",
       "area": "Educación",
+      "de_que_trata": "Integra ciencia, tecnología, ingeniería, artes y matemática en el aula con metodologías STEAM basadas en proyectos para desarrollar creatividad y pensamiento crítico.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-02-19",
@@ -1176,6 +1251,7 @@
       "nombre": "Maestría en Educación Inicial con Mención en Innovación en el Desarrollo Infantil",
       "area": "Educación",
       "modalidad": "En línea",
+      "de_que_trata": "Diseña y evalúa estrategias pedagógicas innovadoras para el desarrollo integral de la primera infancia, con bases de neurociencia, educación emocional, inclusión y tecnología.",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-03-01",
       "fecha_inicio_clases": "2027-03-15",
@@ -1209,12 +1285,35 @@
       "ficha_descarga": "https://drive.google.com/uc?export=download&id=1OKTNYhxJJ9I0lt14ChdPV7Wz9xYnphis",
       "ficha_texto": "Maestría en Educación Inicial con mención en Innovación en el Desarrollo Infantil 👶📘\n\n💰 Costo: $2200\n⏳ Duración: 12 meses\n🕒 Horarios: Lunes a jueves: 19h00 a 21h00\n\n📄 Requisitos:\n✅ Copia de cédula",
       "nombre_original": "MAESTRÍA EN EDUCACIÓN INICIAL CON MENCIÓN EN INNOVACIÓN EN EL DESARROLLO INFANTIL",
-      "alertas": []
+      "alertas": [],
+      "malla": [
+        {
+          "periodo": "Primer Periodo",
+          "asignaturas": [
+            "Educación emocional y bienestar socioafectivo en la primera infancia",
+            "Innovación en la estimulación temprana y el desarrollo infantil",
+            "Interculturalidad, diversidad e inclusión educativa en la primera infancia",
+            "Neurociencia y estrategias pedagógicas para el desarrollo infantil",
+            "Seminario de Titulación I: diseño del Trabajo de Fin de Maestría"
+          ]
+        },
+        {
+          "periodo": "Segundo periodo",
+          "asignaturas": [
+            "Competencias digitales y estrategias tecnológicas para la educación inicial",
+            "Orientación familiar y estrategias para el desarrollo infantil",
+            "Juegos motores y aprendizaje colaborativo en educación inicial",
+            "Estrategias y modelos innovadores para el desarrollo infantil",
+            "Seminario de Titulación II: desarrollo y sustentación del Trabajo de Fin de Maestría"
+          ]
+        }
+      ]
     },
     {
       "id": 33,
       "nombre": "Maestría en Liderazgo y Emprendimiento Educativo",
       "area": "Educación",
+      "de_que_trata": "Desarrolla liderazgo y espíritu emprendedor para dirigir proyectos e iniciativas educativas innovadoras que mejoren la gestión y el impacto de las instituciones.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-03-19",
@@ -1262,6 +1361,7 @@
       "id": 34,
       "nombre": "Maestría en Enseñanza del Inglés para Contextos Locales e Internacionales Mención en Inteligencia Artificial",
       "area": "Educación",
+      "de_que_trata": "Enseña inglés en contextos locales e internacionales con metodologías actuales e inteligencia artificial aplicada al diseño de clases, recursos y evaluación.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-04-02",
@@ -1293,6 +1393,7 @@
       "id": 35,
       "nombre": "Maestría en Educación con Mención en Educación Física y Deporte",
       "area": "Educación",
+      "de_que_trata": "Fortalece la enseñanza de la educación física y el deporte con fundamentos pedagógicos, planificación del entrenamiento y promoción de la salud y la vida activa.",
       "modalidad": "Presencial",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-04-24",
@@ -1333,6 +1434,7 @@
       "id": 36,
       "nombre": "Maestría en Gestión del Transporte con Mención en Tráfico, Movilidad y Seguridad Vial",
       "area": "Negocios",
+      "de_que_trata": "Planifica y gestiona sistemas de transporte, tráfico y movilidad con enfoque en seguridad vial, normativa y soluciones sostenibles para ciudades más seguras.",
       "modalidad": "En línea",
       "requiere_experiencia": "",
       "fecha_inicio_programa": "2026-10-03",
@@ -1366,6 +1468,7 @@
       "id": 37,
       "nombre": "Maestría en Comercio con Mención en Gestión de Operaciones Logísticas y Negocios Internacionales",
       "area": "Negocios",
+      "de_que_trata": "Gestiona operaciones logísticas y negocios internacionales con visión estratégica, comercio exterior y herramientas para competir en mercados globales.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2026-11-21",
@@ -1401,6 +1504,7 @@
       "id": 38,
       "nombre": "Maestría en Marketing con Mención en Marketing Digital",
       "area": "Negocios",
+      "de_que_trata": "Diseña y lidera estrategias de marketing digital, analítica y comunicación en línea para posicionar marcas y generar resultados medibles en entornos cambiantes.",
       "modalidad": "Híbrida",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-01-30",
@@ -1436,6 +1540,7 @@
       "id": 39,
       "nombre": "Maestría en Gestión y Operación de la Cadena de Suministro",
       "area": "Negocios",
+      "de_que_trata": "Gestiona y optimiza la cadena de suministro, desde el abastecimiento hasta la distribución, con enfoque en eficiencia operativa, costos y sostenibilidad.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-02-20",
@@ -1467,6 +1572,7 @@
       "id": 40,
       "nombre": "Maestría en Postproducción Digital Audiovisual",
       "area": "Negocios",
+      "de_que_trata": "Domina la postproducción audiovisual digital: edición, color, sonido y efectos visuales, con herramientas profesionales para proyectos creativos y comerciales.",
       "modalidad": "Híbrida",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-02-20",
@@ -1500,6 +1606,7 @@
       "id": 41,
       "nombre": "Maestría en Administración Pública con Mención en Desarrollo Institucional",
       "area": "Negocios",
+      "de_que_trata": "Fortalece la gestión de las instituciones públicas con herramientas de planificación, políticas públicas e innovación para el desarrollo institucional.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-02-27",
@@ -1533,6 +1640,7 @@
       "id": 42,
       "nombre": "Maestría en Gestión del Talento Humano con Mención en Desarrollo Organizacional",
       "area": "Negocios",
+      "de_que_trata": "Gestiona el talento humano y el desarrollo organizacional con estrategias de cultura, liderazgo y cambio que impulsan el desempeño de las organizaciones.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-02-27",
@@ -1569,6 +1677,7 @@
       "id": 43,
       "nombre": "Maestría en Inteligencia de Negocios y Ciencias de Datos",
       "area": "Negocios",
+      "de_que_trata": "Convierte los datos en decisiones de negocio con inteligencia de negocios, analítica y ciencia de datos aplicadas a la gestión empresarial.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-02-27",
@@ -1602,6 +1711,7 @@
       "id": 44,
       "nombre": "Maestría en Economía",
       "area": "Negocios",
+      "de_que_trata": "Fortalece tu análisis económico con herramientas teóricas y cuantitativas para interpretar el entorno, evaluar políticas y tomar decisiones para el desarrollo productivo.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-02-27",
@@ -1633,6 +1743,7 @@
       "id": 45,
       "nombre": "MBA - Maestría en Administración de Empresas con Mención en Management",
       "area": "Negocios",
+      "de_que_trata": "Lidera, planifica y evalúa proyectos empresariales con visión estratégica, innovadora y sostenible, y aplica buenas prácticas de management en entornos cambiantes.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-03-06",
@@ -1667,12 +1778,35 @@
       "ficha_descarga": "https://drive.google.com/uc?export=download&id=1OKZrxUNDmY-9-7U6imlHmHfguixC0uDC",
       "ficha_texto": "Maestría en Administración de Empresas con mención en Management 🥇📊\n💰 Costo: $3000\n⏳ Duración: 12 meses\n🕒 Horarios: Sábados: 08h00 a 14:00 Domingos: 08h00 a 14:00\n\n📄 Requisitos:\n✅ Copia de cédula",
       "nombre_original": "MBA - MAESTRÍA EN ADMINISTRACIÓN DE EMPRESAS CON MENCIÓN EN MANAGEMENT",
-      "alertas": []
+      "alertas": [],
+      "malla_curricular": [
+        {
+          "periodo": "Primer periodo",
+          "asignaturas": [
+            "Dirección y organización empresarial moderna",
+            "Dirección estratégica y toma de decisiones",
+            "Gestión de marketing y estrategias comerciales",
+            "Gestión del talento humano y cultura organizacional",
+            "Marketing digital y transformación empresarial"
+          ]
+        },
+        {
+          "periodo": "Segundo periodo",
+          "asignaturas": [
+            "Gestión financiera y evaluación económica de proyectos",
+            "Logística, operaciones y cadena de suministro sostenible",
+            "Innovación y creación de empresas",
+            "Liderazgo, comunicación y habilidades directivas",
+            "Trabajo de Titulación"
+          ]
+        }
+      ]
     },
     {
       "id": 46,
       "nombre": "Maestría en Contabilidad y Auditoría con Mención en Gestión Tributaria",
       "area": "Negocios",
+      "de_que_trata": "Domina la normativa contable y las NIIF, la auditoría, el control interno y la planificación tributaria para decidir con ética y evidencia.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-03-06",
@@ -1698,12 +1832,35 @@
       "ficha_descarga": "https://drive.google.com/uc?export=download&id=1T_uyAeZwi6ox3FzDqI4MUjnnamrpEIaI",
       "ficha_texto": "Maestría en Contabilidad y Auditoría con mención en Gestión Tributaria 📘💼\n💰 Costo: $2700\n⏳ Duración: 12 meses\n🕒 Horarios: Sábados: 08h00 a 12h00 Domingos: 08h00 a 12h00\n📄 Requisitos:\n✅ Copia de cédula",
       "nombre_original": "MAESTRÍA EN CONTABILIDAD Y AUDITORÍA CON MENCIÓN EN GESTIÓN TRIBUTARIA",
-      "alertas": []
+      "alertas": [],
+      "malla_curricular": [
+        {
+          "periodo": "Primer periodo",
+          "asignaturas": [
+            "Normativa contable y NIIF aplicadas al entorno empresarial",
+            "Auditoría financiera y de cumplimiento",
+            "Gestión tributaria y política fiscal",
+            "Metodología de la investigación en ciencias contables y financieras",
+            "Seminario de integración profesional y ética contable"
+          ]
+        },
+        {
+          "periodo": "Segundo periodo",
+          "asignaturas": [
+            "Planeación y control presupuestario",
+            "Contabilidad de costos y toma de decisiones gerenciales",
+            "Auditoría de sistemas y control interno",
+            "Gestión de riesgos financieros y fraudes",
+            "Proyecto de investigación aplicada en auditoría o gestión tributaria"
+          ]
+        }
+      ]
     },
     {
       "id": 47,
       "nombre": "Maestría en Finanzas con Mención en Gestión Bancaria",
       "area": "Negocios",
+      "de_que_trata": "Domina las finanzas y la gestión bancaria: análisis financiero, riesgos, regulación y estrategias de intermediación para decidir con solidez en el sector financiero.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-03-13",
@@ -1740,6 +1897,7 @@
       "id": 48,
       "nombre": "Maestría en Turismo con Mención en Diseño de Productos Turísticos",
       "area": "Negocios",
+      "de_que_trata": "Diseña productos y experiencias turísticas innovadoras y sostenibles, integrando análisis de mercado, gestión del destino y desarrollo de servicios competitivos.",
       "modalidad": "Híbrida",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-03-13",
@@ -1773,6 +1931,7 @@
       "id": 49,
       "nombre": "Maestría en Gestión de Proyectos",
       "area": "Negocios",
+      "de_que_trata": "Planifica, ejecuta y evalúa proyectos públicos y privados con metodologías reconocidas internacionalmente, como PMBOK y los enfoques ágiles.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-04-03",
@@ -1798,12 +1957,35 @@
       "ficha_descarga": "https://drive.google.com/uc?export=download&id=1GsvnBHQOjq4zqhpef1hTsbrDtpNCCoI2",
       "ficha_texto": "Maestría en Gestión de Proyectos 📊🚀\n💰 Costo: $3200\n⏳ Duración: 12 meses\n🕒 Horarios: Sábados: 08h00 a 12h00 Domingos: 08h00 a 12h00\n🌐 Modalidad: Virtual\n\n📄 Requisitos:\n✅ Copia de cédula",
       "nombre_original": "MAESTRÍA EN GESTIÓN DE PROYECTOS",
-      "alertas": []
+      "alertas": [],
+      "malla_curricular": [
+        {
+          "periodo": "Primer periodo",
+          "asignaturas": [
+            "Fundamentos y metodologías de la gestión de proyectos",
+            "Políticas públicas y formulación de proyectos",
+            "Técnicas de investigación y análisis de datos",
+            "Evaluación de contextos y entornos de los proyectos",
+            "Gestión estratégica y dirección de proyectos"
+          ]
+        },
+        {
+          "periodo": "Segundo periodo",
+          "asignaturas": [
+            "Indicadores financieros y evaluación económica de proyectos",
+            "Gestión ágil de proyectos y enfoques adaptativos",
+            "El PMBOK y sus áreas de conocimiento",
+            "Recursos humanos, ética y responsabilidad profesional en proyectos",
+            "Trabajo de Titulación"
+          ]
+        }
+      ]
     },
     {
       "id": 50,
       "nombre": "Maestría en Economía Mención en Inteligencia Artificial Aplicada",
       "area": "Negocios",
+      "de_que_trata": "Aplica la inteligencia artificial al análisis económico para modelar, predecir y evaluar escenarios con datos y tomar decisiones sustentadas en evidencia.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-04-24",
@@ -1835,6 +2017,7 @@
       "id": 51,
       "nombre": "Maestría en Agronegocios Sostenibles",
       "area": "Negocios",
+      "de_que_trata": "Gestiona agronegocios con enfoque sostenible, integrando producción, mercados, cadenas de valor e innovación para el desarrollo rentable del sector agropecuario.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-05-08",
@@ -1870,6 +2053,7 @@
       "id": 52,
       "nombre": "Maestría en Comunicación Estratégica con Mención en Comunicación Digital",
       "area": "Negocios",
+      "de_que_trata": "Diseña y lidera estrategias de comunicación en entornos digitales, con análisis de audiencias, contenidos y gestión de la reputación para organizaciones e instituciones.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-06-11",
@@ -1903,6 +2087,7 @@
       "id": 53,
       "nombre": "Relaciones Internacionales",
       "area": "Negocios",
+      "de_que_trata": "Analiza la política internacional, la diplomacia y la cooperación para comprender el escenario global y actuar con visión estratégica en temas internacionales.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-06-10",
@@ -1936,6 +2121,7 @@
       "id": 54,
       "nombre": "Maestría en Gestión Estratégica y Transformación Digital en Educación Superior",
       "area": "Negocios",
+      "de_que_trata": "Lidera la gestión estratégica y la transformación digital de las instituciones de educación superior, con innovación, uso de tecnología y decisiones basadas en datos.",
       "modalidad": "En línea",
       "requiere_experiencia": "",
       "fecha_inicio_programa": "",
@@ -1970,6 +2156,7 @@
       "id": 55,
       "nombre": "Maestría en Seguridad y Salud en el Trabajo",
       "area": "Salud y Serv. Sociales",
+      "de_que_trata": "Gestiona la prevención de riesgos laborales y promueve entornos de trabajo seguros y saludables, con base en la normativa y la mejora continua.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-01-09",
@@ -2001,6 +2188,7 @@
       "id": 56,
       "nombre": "Maestría en Psicología con Mención en Neuropsicología del Aprendizaje",
       "area": "Salud y Serv. Sociales",
+      "de_que_trata": "Comprende los procesos cerebrales del aprendizaje y aplica la neuropsicología a la evaluación e intervención de dificultades en contextos educativos y clínicos.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-01-09",
@@ -2032,6 +2220,7 @@
       "id": 57,
       "nombre": "Maestría en Enfermería con Mención en Cuidados Críticos",
       "area": "Salud y Serv. Sociales",
+      "de_que_trata": "Fortalece tu práctica en cuidados críticos con conocimientos avanzados, manejo de tecnología clínica y atención segura al paciente en estado crítico.",
       "modalidad": "Presencial",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-01-16",
@@ -2065,6 +2254,7 @@
       "id": 58,
       "nombre": "Maestría en Intervención Psicosocial Modalidad en Línea",
       "area": "Salud y Serv. Sociales",
+      "de_que_trata": "Diseña y ejecuta intervenciones psicosociales en comunidades y grupos vulnerables, con enfoque de derechos, prevención y promoción del bienestar.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-01-29",
@@ -2100,6 +2290,7 @@
       "id": 59,
       "nombre": "Maestría en Nutrición y Dietética con Mención en Nutrición Comunitaria en Modalidad en Línea",
       "area": "Salud y Serv. Sociales",
+      "de_que_trata": "Promueve la salud y la alimentación en las comunidades con estrategias de nutrición comunitaria, educación alimentaria y programas de prevención.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-02-04",
@@ -2131,6 +2322,7 @@
       "id": 60,
       "nombre": "Magíster en Gerontología Social y Prácticas de Cuidado en la Vejez",
       "area": "Salud y Serv. Sociales",
+      "de_que_trata": "Atiende a las personas mayores con un enfoque gerontológico y social, desarrollando prácticas de cuidado que promuevan su autonomía, dignidad y bienestar.",
       "modalidad": "Presencial",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-02-13",
@@ -2164,6 +2356,7 @@
       "id": 61,
       "nombre": "Maestría en en Psicología Clínica con Mención en Psicoterapia",
       "area": "Salud y Serv. Sociales",
+      "de_que_trata": "Perfecciona el diagnóstico y la intervención psicoterapéutica con fundamentos clínicos, técnicas actuales y práctica supervisada para el abordaje de la salud mental.",
       "modalidad": "Híbrida",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-02-12",
@@ -2197,6 +2390,7 @@
       "id": 62,
       "nombre": "Dirrección y Gestión de Centros Hospitalarios",
       "area": "Salud y Serv. Sociales",
+      "de_que_trata": "Dirige y gestiona centros hospitalarios con liderazgo, planificación estratégica y administración eficiente de recursos para brindar servicios de salud de calidad.",
       "modalidad": "Híbrida",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-02-13",
@@ -2230,6 +2424,7 @@
       "id": 63,
       "nombre": "Gestión y Dirección de Unidades de Enfermería",
       "area": "Salud y Serv. Sociales",
+      "de_que_trata": "Lidera y gestiona unidades de enfermería con herramientas de dirección, calidad del cuidado y administración del talento y los recursos en servicios de salud.",
       "modalidad": "Híbrida",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-02-13",
@@ -2261,6 +2456,7 @@
       "id": 64,
       "nombre": "Maestría en Trabajo Social, Migración y Diversidad Sociocultural",
       "area": "Salud y Serv. Sociales",
+      "de_que_trata": "Interviene desde el trabajo social en contextos de migración y diversidad sociocultural, con enfoque de derechos, interculturalidad e inclusión.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-02-13",
@@ -2294,6 +2490,7 @@
       "id": 65,
       "nombre": "Maestría en Enfermería Familiar y Comunitaria",
       "area": "Salud y Serv. Sociales",
+      "de_que_trata": "Fortalece el cuidado de la salud de familias y comunidades desde la enfermería, con promoción, prevención y atención primaria con enfoque integral.",
       "modalidad": "Presencial",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-02-20",
@@ -2325,6 +2522,7 @@
       "id": 66,
       "nombre": "Maestría en Salud Pública Mención en Atención Primaria de Salud",
       "area": "Salud y Serv. Sociales",
+      "de_que_trata": "Fortalece la atención primaria de salud con enfoque comunitario, gestión de programas, epidemiología y promoción de la salud para mejorar el bienestar poblacional.",
       "modalidad": "En línea",
       "requiere_experiencia": "Sí",
       "fecha_inicio_programa": "2027-03-05",
@@ -2356,6 +2554,7 @@
       "id": 67,
       "nombre": "Maestría en Trabajo Social Mención Intervención Integral en Salud",
       "area": "Salud y Serv. Sociales",
+      "de_que_trata": "Interviene desde el trabajo social en el ámbito de la salud con un enfoque integral, articulando la atención de personas, familias y servicios sanitarios.",
       "modalidad": "En línea",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-05-08",
@@ -2389,6 +2588,7 @@
       "id": 68,
       "nombre": "Maestría en Nutrición Deportiva",
       "area": "Salud y Serv. Sociales",
+      "de_que_trata": "Aplica la nutrición al rendimiento y la salud de las personas que practican deporte, con evaluación, planificación dietética y estrategias basadas en evidencia.",
       "modalidad": "Presencial",
       "requiere_experiencia": "No",
       "fecha_inicio_programa": "2027-06-17",

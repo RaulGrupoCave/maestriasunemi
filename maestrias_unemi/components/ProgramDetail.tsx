@@ -97,9 +97,7 @@ export default function ProgramDetail({ programa: p, visible, onVolver, onInicio
             <dt>Modalidad</dt>
             <dd>{p.modalidad}</dd>
             {fichaDistinta}
-          </div>
-          
-          
+          </div>         
         </dl>
         
 
@@ -122,6 +120,13 @@ export default function ProgramDetail({ programa: p, visible, onVolver, onInicio
               <h2>Perfil de ingreso</h2>
               <p className={p.perfil_ingreso ? "perfil" : "tenue"}>
                 {p.perfil_ingreso || `${POR_CONFIRMAR}.`}
+              </p>
+            </section>
+
+            <section className="bloque">
+              <h2>¿De qué trata?</h2>
+              <p className={p.de_que_trata ? "perfil" : "tenue"}>
+                {p.de_que_trata || `${POR_CONFIRMAR}.`}
               </p>
             </section>
 

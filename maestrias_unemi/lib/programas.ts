@@ -4,6 +4,7 @@ export interface Programa {
   id: number;
   nombre: string;
   area: string;
+  de_que_trata: string;
   modalidad: string;
   requiere_experiencia: string;
   fecha_inicio_programa: string;
