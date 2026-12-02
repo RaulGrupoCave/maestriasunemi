@@ -117,3 +117,16 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   exporta estática (`output: "export"` en `next.config.ts`); por eso se quitaron
   `cacheComponents` y `partialPrefetching`, que activan PPR y no son compatibles con export.
   Sin export, Netlify publicaba la carpeta de build en bruto y el sitio daba 404.
+- **Créditos de Netlify** (cuenta en plan Free, revisado el 2026-12-02): 300 créditos al mes, sin
+  acumular, y cada deploy de producción exitoso cuesta 15 (≈ 20 deploys al mes). Si se agotan,
+  todos los sitios de la cuenta quedan pausados hasta el siguiente ciclo. Los builds fallidos, los
+  rollbacks y los branch deploys no cuestan (las visitas sí: 20 créditos/GB y 2 por 10 000
+  peticiones; una visita completa pesa ≈ 0,9 MB). Para no gastarlos:
+  - Se trabaja en la rama `dev`. Netlify tiene `allowed_branches: ["main", "dev"]` (activado el
+    2026-12-02 a pedido del usuario), así que cada push a `dev` publica un branch deploy gratis en
+    `https://dev--maestriasunemi.netlify.app`, que es la URL que revisa el equipo desde fuera.
+    Cuando lo aprueban, se fusiona `dev` en `main`: un solo deploy de producción.
+  - `ignore` en `../netlify.toml` cancela el build si el commit solo cambia `*.md`, `.claude/`,
+    `.vscode/` o archivos fuera de `maestrias_unemi/` (por ejemplo `../datos/` antes de `npm run datos`).
+  - `[skip netlify]` en el mensaje del commit salta el build de ese push.
+  - No usar "Stop builds" + `netlify deploy --prod`: el deploy desde la CLI también cuesta 15.
