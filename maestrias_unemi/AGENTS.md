@@ -40,6 +40,7 @@ npm run datos    # copia ../datos/maestrias.json a data/maestrias.json
 | `components/Hero.tsx` | Portada con el grid de áreas (paso 1). |
 | `components/AreaPanel.tsx` | Grid de maestrías del área elegida (paso 2). |
 | `components/Logo.tsx` | Logo de UNEMI (`public/logo.svg`), botón que lleva a la portada. |
+| `components/Trazos.tsx` | Trazos a mano en SVG: el garabato de cada área y las marcas de marcador (flecha, subrayado, círculo). |
 | `components/Selector.tsx` | Buscador compacto de la barra de la ficha, para saltar a otra maestría. |
 | `components/ProgramDetail.tsx` | Ficha de la maestría con todos los campos. |
 | `components/CuotasSimulator.tsx` | Simulador de cuotas. (`StudyPlanner.tsx` ya no se usa.) |
@@ -62,12 +63,23 @@ npm run datos    # copia ../datos/maestrias.json a data/maestrias.json
   radio del blur se multiplica por el zoom.
 - **El fondo de `.ficha` debe ser igual al relleno de `.nodo`** (el color del área, `--c`, sólido).
   Esa igualdad es lo que hace que la ficha parezca estar dentro de la burbuja. Lo que va
-  directo sobre ese fondo (cabecera y pie de la ficha) es blanco; el resto va en tarjetas blancas.
+  directo sobre ese fondo (cabecera y pie de la ficha) usa `--sobre`; el resto va en tarjetas
+  de papel (`--papel`).
 - **Colores sólidos, poca transparencia** (pedido del cliente): tarjetas y barras opacas, sin
   `backdrop-filter`; el color de área se usa pleno, no en tintes pastel.
-- **Tema claro.** Fondo claro y texto oscuro. El color de UNEMI es `#042e46` (`--unemi`); es
-  también el color del texto. Los colores de área (`AREAS` en `lib/programas.ts`) deben dar
-  contraste suficiente con texto blanco encima, porque se usan como relleno de botones.
+- **Paleta de marca, y nada más** (cliente, 2026-12-02): papel `#fdfdfd` (`--papel`), azul
+  `#002e45` (`--unemi`, también el color del texto), naranja `#eb7b17` (`--naranja`) y ámbar
+  `#e08700` (`--ambar`). El ámbar es solo para detalles (≈10 %): estados al señalar y marcas
+  pequeñas, nunca un relleno grande. Las áreas alternan azul y naranja (`AREAS`).
+- **El naranja y el ámbar no dan contraste como texto sobre papel, ni el blanco sobre
+  naranja.** Sobre papel el texto va en azul y el naranja se usa en trazos y rellenos. Todo lo
+  que va encima del color de un área usa `--sobre` (lo fija `varsDeArea` en
+  `lib/programas.ts` junto con `--c`, `--realce`, `--sombra` y `--pulsado`): no escribas
+  `color: #fff` sobre `var(--c)` ni `color: var(--c)` sobre papel.
+- **La mano.** La personalidad sale de tres recursos, usados con medida: la letra corrida
+  (clase `.mano`, Playwrite CO) para notas cortas, los trazos de marcador de `Trazos.tsx` y
+  los recortes de papel (borde de tinta y sombra plena, sin difuminar). Una sola familia para
+  lo demás: Bricolage Grotesque, condensada (`--estrecho`) en los títulos grandes.
 - **Movimiento reducido:** respeta `prefers-reduced-motion` (ya lo hacen el vuelo y la deriva).
 - **Lógica pura en `lib/`**, sin React, para poder probarla sola. Si cambias el parser de
   horarios, compruébalo contra todos los valores distintos de `horario` del JSON.

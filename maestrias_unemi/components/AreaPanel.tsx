@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import {
   type AreaInfo,
   PROGRAMAS,
@@ -9,10 +9,12 @@ import {
   fechaCorta,
   fechaInicio,
   nombreCorto,
+  varsDeArea,
   vigentes,
 } from "@/lib/programas";
 import { useHoy } from "./useHoy";
 import Logo from "./Logo";
+import { Subrayado } from "./Trazos";
 
 interface Props {
   area: AreaInfo;
@@ -46,7 +48,7 @@ export default function AreaPanel({ area, visible, onVolver, onInicio, onElegir 
   return (
     <section
       className={`capa panel-area ${visible ? "visible" : ""}`}
-      style={{ ["--c" as string]: area.color }}
+      style={varsDeArea(area) as CSSProperties}
       inert={!visible}
     >
       <div className="panel-area-cuerpo">
@@ -57,13 +59,16 @@ export default function AreaPanel({ area, visible, onVolver, onInicio, onElegir 
           <span aria-hidden="true">←</span> Todas las áreas
         </button>
         <h2>
-          <small>Maestrías en</small>
-          {area.corto}
+          <small className="mano">Maestrías en</small>{" "}
+          <span className="area-titulo">
+            {area.corto}
+            <Subrayado />
+          </span>
         </h2>
         <p className="tenue">
           {programas.length === 0
             ? "Por ahora no hay maestrías por iniciar en esta área."
-            : `${programas.length} ${programas.length === 1 ? "maestría" : "maestrías"} por iniciar. Elige una para ver su ficha completa.`}
+            : `${programas.length} ${programas.length === 1 ? "maestría está" : "maestrías están"} por iniciar. Abre la que te llame la atención.`}
         </p>
 
         {modalidades.length > 1 && (
@@ -86,7 +91,7 @@ export default function AreaPanel({ area, visible, onVolver, onInicio, onElegir 
           {agruparPorMes(mostrados).map((g) => (
             <section key={g.clave} className="mes-grupo" aria-label={`${g.mes} ${g.anio}`.trim()}>
               <h3 className="mes-divisor">
-                <span className="mes-nombre">{g.mes}</span>
+                <span className="mes-nombre mano">{g.mes}</span>
                 {g.anio && <span className="mes-anio">{g.anio}</span>}
               </h3>
               <div className="carreras-grid">

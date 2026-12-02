@@ -1,15 +1,18 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import {
   type Programa,
   areaDe,
   dinero,
   fechaLarga,
   parseFecha,
+  varsDeArea,
 } from "@/lib/programas";
 import CuotasSimulator from "./CuotasSimulator";
 import Logo from "./Logo";
 import Selector from "./Selector";
+import { Garabato } from "./Trazos";
 
 interface Props {
   programa: Programa;
@@ -39,7 +42,7 @@ export default function ProgramDetail({ programa: p, visible, onVolver, onInicio
   return (
     <article
       className={`ficha ${visible ? "visible" : ""}`}
-      style={{ ["--c" as string]: area.color }}
+      style={varsDeArea(area) as CSSProperties}
       inert={!visible}
     >
       <div className="ficha-barra">
@@ -59,6 +62,8 @@ export default function ProgramDetail({ programa: p, visible, onVolver, onInicio
 
       <div className="ficha-cuerpo">
         <header className="ficha-cabecera">
+          {/* El garabato del área, grande, acompaña al título. */}
+          <Garabato dibujo={area.dibujo} />
           <p className="etiquetas">
             <span className="etiqueta area">{area.nombre}</span>
             <span className="etiqueta">{p.modalidad}</span>

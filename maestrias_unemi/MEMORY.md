@@ -13,26 +13,49 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   semana de estudio, por decisión del cliente.)
 - Enlaces directos: `/#a=<índice de área>` y `/#m=<id>`. El botón Atrás del navegador y la
   tecla Escape suben un nivel (maestría → área → portada).
-- Tema claro: fondo claro y letras oscuras. **El color de UNEMI es `#042e46`** (indicado por
-  el cliente el 2026-12-01; la primera versión era oscura y se descartó). Los colores de área
-  y las tipografías (Bricolage Grotesque para títulos desde el 2026-12-02, antes Sora; Inter
-  para el texto) siguen siendo una propuesta: no hay logo ni manual de marca
-  en el repositorio.
+- Tema claro: fondo claro y letras oscuras (la primera versión era oscura y se descartó).
+- **Paleta de marca** (la dio el cliente el 2026-12-02, con el pedido "dale vida, más
+  humanidad y personalidad"): `#fdfdfd`, `#002e45`, `#eb7b17` y `#e08700`, este último "solo
+  un 10 %". Reemplaza al azul `#042e46` y a los cinco colores de área de la primera propuesta.
+  Decisiones propias al aplicarla, sin validar con el cliente:
+  - Las áreas ya no tienen un color cada una: alternan azul y naranja (Educación, Salud y
+    Derecho en azul; Negocios y Ciencias en naranja). Lo que las distingue es su garabato.
+    Naranja y ámbar son demasiado parecidos para ser dos áreas distintas; por eso el ámbar
+    quedó como "segundo pase del marcador": relleno al señalar una tarjeta naranja, vistos
+    de los requisitos y el borde al señalar un filtro.
+  - Contraste medido: blanco sobre naranja 2,9:1 y naranja sobre papel 2,8:1 (no pasan);
+    azul sobre naranja 5,0:1 y naranja sobre azul 5,0:1 (pasan). De ahí que sobre naranja
+    el texto vaya en azul y que sobre papel el naranja solo se use en trazos y rellenos.
+  - Portada: el título pasó de "Posgrado UNEMI" a la pregunta "¿Qué quieres estudiar?"
+    (las tarjetas de área son las respuestas); el nombre va al inicio de la bajada. Se
+    quitaron los puntos por maestría de las tarjetas: en su lugar va el garabato del área.
+  - Tipografía: Bricolage Grotesque para todo (antes Inter en el texto), condensada en los
+    títulos grandes con su eje de ancho. Tiene cifras tabulares (comprobado en el navegador).
+    Las notas a mano van en Playwrite CO, la letra corrida del modelo escolar de Colombia
+    (no hay versión de Ecuador); se eligió frente a Caveat, Kalam y Grape Nuts por ser la
+    letra que se aprende en la escuela en la región. Siguen siendo propuesta: no hay manual
+    de marca en el repositorio.
+  - Las tarjetas son "recortes de papel": borde de tinta y sombra plena desplazada, sin
+    difuminar. En la ficha solo el simulador lleva esa sombra, para que destaque.
+  - El valor por día o por semana del simulador va rodeado con un círculo de marcador que se
+    vuelve a dibujar al cambiar el periodo o el número de cuotas.
 - **Colores fuertes** (pedido del cliente, 2026-12-02): menos transparencia y colores plenos.
   Burbujas, tarjetas de área y fondo de la ficha usan el color del área sólido con texto
   blanco; las tarjetas de maestría y la barra de la ficha son blancas opacas (la barra queda
   blanca porque el logo es azul oscuro y no se lee sobre el color). El velo del panel de área
   (80 %) se mantiene: sin él el texto no se lee sobre el mapa. En la portada el cliente pidió
   quitar la transparencia: ya no hay velo; el contenido va en un panel blanco opaco
-  (`.hero-caja`) y la franja del logo también es blanca opaca.
+  (`.hero-caja`) y la franja del logo también es blanca opaca. Desde la paleta de marca,
+  "blanco" es el papel `#fdfdfd` y el color del área puede ser azul o naranja.
 - **Rediseño interactivo** (2026-12-02, pedido "más interactivo y estético"; decisiones
   propias, sin validar con el cliente):
   - Portada: al señalar una tarjeta de área (cursor o foco) su grupo del mapa se enciende, los
     otros se apagan y la cámara se inclina hacia él (`asomar` en `Experience.tsx`, atributo
     `data-asoma` en `.escena`; la inclinación se suma a la deriva sin pasar por React). Las
     otras tarjetas **no** se atenúan: el cliente pidió colores plenos.
-  - Cada tarjeta de área muestra un punto por maestría por iniciar y el precio más bajo
-    ("Desde $…"). Se quitaron la flecha, el emoji y el rótulo en mayúsculas de la portada.
+  - Cada tarjeta de área muestra el precio más bajo ("Desde $…"). Se quitaron la flecha, el
+    emoji y el rótulo en mayúsculas de la portada. (Los puntos por maestría se quitaron el
+    mismo día, con la paleta de marca.)
   - Panel de área: filtro por modalidad (solo si el área tiene más de una).
   - Simulador: el valor principal se anima al cambiar (`useNumeroAnimado`) y hay una barra
     con un tramo por cuota. Ninguno de los dos muestra el valor mensual.

@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { CUOTAS_INSCRIPCION, enlaceInscripcion } from "@/lib/contacto";
-import type { Programa } from "@/lib/programas";
+import { type AreaInfo, type Programa, varsDeArea } from "@/lib/programas";
 
 interface Props {
   programa: Programa;
   visible: boolean;
-  color: string;
+  area: AreaInfo;
 }
 
 function LogoWhatsapp() {
@@ -22,7 +22,7 @@ function LogoWhatsapp() {
 }
 
 /** Botón flotante de WhatsApp: primero se eligen las cuotas y luego se abre el chat. */
-export default function WhatsappFlotante({ programa, visible, color }: Props) {
+export default function WhatsappFlotante({ programa, visible, area }: Props) {
   const [abierto, setAbierto] = useState(false);
   const [cuotas, setCuotas] = useState<number | null>(null);
   const raiz = useRef<HTMLDivElement>(null);
@@ -50,7 +50,7 @@ export default function WhatsappFlotante({ programa, visible, color }: Props) {
     <div
       ref={raiz}
       className={`whatsapp ${visible ? "visible" : ""}`}
-      style={{ ["--c" as string]: color }}
+      style={varsDeArea(area) as CSSProperties}
       inert={!visible}
     >
       {abierto && (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 import { interpolateZoom } from "d3-interpolate";
 import {
   AREAS,
@@ -10,6 +10,7 @@ import {
   nombreCorto,
   porId,
   radioGrupo,
+  varsDeArea,
 } from "@/lib/programas";
 import AreaPanel from "./AreaPanel";
 import Hero from "./Hero";
@@ -282,7 +283,7 @@ export default function Experience() {
               key={n.programa.id}
               data-area={AREAS.indexOf(n.area)}
               className={`nodo ${programa?.id === n.programa.id ? "activo" : ""}`}
-              style={{ left: n.x, top: n.y, ["--c" as string]: n.area.color }}
+              style={{ left: n.x, top: n.y, ...varsDeArea(n.area) } as CSSProperties}
             >
               <span>{nombreCorto(n.programa.nombre)}</span>
             </div>
@@ -329,7 +330,7 @@ export default function Experience() {
           key={`w${programa.id}`}
           programa={programa}
           visible={llegada}
-          color={areaDe(programa).color}
+          area={areaDe(programa)}
         />
       )}
     </main>

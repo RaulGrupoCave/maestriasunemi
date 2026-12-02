@@ -33,10 +33,15 @@ export interface Programa {
   alertas: string[];
 }
 
+/** Garabato a mano que identifica al área (se dibuja en `components/Trazos.tsx`). */
+export type Dibujo = "libro" | "grafico" | "corazon" | "atomo" | "balanza";
+
 export interface AreaInfo {
   nombre: string;
   corto: string;
+  /** Relleno del área: uno de los dos colores de marca (azul o naranja). */
   color: string;
+  dibujo: Dibujo;
   /** Centro del grupo en coordenadas del lienzo. */
   cx: number;
   cy: number;
@@ -44,14 +49,37 @@ export interface AreaInfo {
   rot: number;
 }
 
-/** Orden y posición de cada área en el lienzo. */
+/** Paleta de marca (pedido del cliente, 2026-12-02). El ámbar va solo en detalles (≈10 %). */
+export const PAPEL = "#fdfdfd";
+export const AZUL = "#002e45";
+export const NARANJA = "#eb7b17";
+export const AMBAR = "#e08700";
+
+/** Orden y posición de cada área en el lienzo. Los rellenos alternan azul y naranja. */
 export const AREAS: AreaInfo[] = [
-  { nombre: "Educación", corto: "Educación", color: "#2563c9", cx: -1550, cy: -520, rot: -7 },
-  { nombre: "Negocios", corto: "Negocios", color: "#c2520f", cx: 1550, cy: -520, rot: 6 },
-  { nombre: "Salud y Serv. Sociales", corto: "Salud y Servicios Sociales", color: "#c93470", cx: 0, cy: -1100, rot: -3 },
-  { nombre: "Ciencias e Ingeniería", corto: "Ciencias e Ingeniería", color: "#0b7a6e", cx: -1150, cy: 900, rot: 5 },
-  { nombre: "Derecho", corto: "Derecho", color: "#96690a", cx: 1150, cy: 900, rot: -5 },
+  { nombre: "Educación", corto: "Educación", color: AZUL, dibujo: "libro", cx: -1550, cy: -520, rot: -7 },
+  { nombre: "Negocios", corto: "Negocios", color: NARANJA, dibujo: "grafico", cx: 1550, cy: -520, rot: 6 },
+  { nombre: "Salud y Serv. Sociales", corto: "Salud y Servicios Sociales", color: AZUL, dibujo: "corazon", cx: 0, cy: -1100, rot: -3 },
+  { nombre: "Ciencias e Ingeniería", corto: "Ciencias e Ingeniería", color: NARANJA, dibujo: "atomo", cx: -1150, cy: 900, rot: 5 },
+  { nombre: "Derecho", corto: "Derecho", color: AZUL, dibujo: "balanza", cx: 1150, cy: 900, rot: -5 },
 ];
+
+/**
+ * Variables CSS de un área: `--c` (relleno), `--sobre` (texto encima del relleno), `--realce`
+ * (trazo que resalta encima del relleno), `--sombra` (el otro color de marca, para el canto
+ * de recorte) y `--pulsado` (relleno al señalar: el naranja pasa a ámbar). Sobre naranja el
+ * texto va en azul: el blanco no da contraste suficiente.
+ */
+export function varsDeArea(a: AreaInfo): Record<string, string> {
+  const naranja = a.color === NARANJA;
+  return {
+    "--c": a.color,
+    "--pulsado": naranja ? AMBAR : a.color,
+    "--sobre": naranja ? AZUL : PAPEL,
+    "--realce": naranja ? PAPEL : NARANJA,
+    "--sombra": naranja ? AZUL : NARANJA,
+  };
+}
 
 export const PROGRAMAS = raw.programas as Programa[];
 export const FUENTE: string = raw.fuente;

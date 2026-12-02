@@ -1,9 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { Bricolage_Grotesque, Playwrite_CO } from "next/font/google";
 import "./globals.css";
 
-const titulos = Bricolage_Grotesque({ variable: "--font-titulos", subsets: ["latin"] });
-const texto = Inter({ variable: "--font-texto", subsets: ["latin"] });
+// Una sola familia para títulos y texto: el eje de ancho (wdth) da los títulos condensados y
+// el tamaño óptico (opsz) ajusta el dibujo de la letra entre el texto y los títulos grandes.
+const titulos = Bricolage_Grotesque({
+  variable: "--font-titulos",
+  subsets: ["latin"],
+  axes: ["opsz", "wdth"],
+});
+// Letra corrida escolar (modelo de Colombia): las notas "a mano" de la página. No publica
+// subconjuntos, así que no admite `subsets` ni precarga.
+const mano = Playwrite_CO({ variable: "--font-mano", display: "swap" });
 
 const titulo = "Postgrado UNEMI · Elige tu maestría";
 const descripcion =
@@ -36,12 +44,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f6f8",
+  themeColor: "#fdfdfd",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${titulos.variable} ${texto.variable}`}>
+    <html lang="es" className={`${titulos.variable} ${mano.variable}`}>
       <body>{children}</body>
     </html>
   );

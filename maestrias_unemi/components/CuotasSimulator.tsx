@@ -18,6 +18,7 @@ import {
   mesesDuracion,
   parseFecha,
 } from "@/lib/programas";
+import { Circulo } from "./Trazos";
 import { useNumeroAnimado } from "./useNumeroAnimado";
 
 function hoySinHora(): Date {
@@ -124,8 +125,13 @@ export default function CuotasSimulator({ programa: p }: { programa: Programa })
 
       <div className="resumen">
         <div className="principal">
-          <span>{actual.titulo}</span>
-          <strong>{dinero(principal)}</strong>
+          <span className="mano">{actual.titulo}</span>
+          {/* La cifra que importa va rodeada con marcador; el trazo se repite al cambiar
+              el periodo o el número de cuotas. */}
+          <strong>
+            {dinero(principal)}
+            <Circulo key={`${periodo}-${cuotas}`} />
+          </strong>
         </div>
         {PERIODOS.filter((x) => x.id !== periodo).map((x) => (
           <div key={x.id}>

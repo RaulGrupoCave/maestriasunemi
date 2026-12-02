@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { AREAS, PROGRAMAS, dinero, normalizar } from "@/lib/programas";
+import { type CSSProperties, useEffect, useId, useMemo, useRef, useState } from "react";
+import { AREAS, PROGRAMAS, dinero, normalizar, varsDeArea } from "@/lib/programas";
 import type { AreaInfo, Programa } from "@/lib/programas";
 
 interface Props {
@@ -146,7 +146,7 @@ export default function Selector({ onElegir, compacto, excluirId }: Props) {
             <button
               type="button"
               className="selector-titulo volver-areas"
-              style={{ ["--c" as string]: areaElegida.color }}
+              style={varsDeArea(areaElegida) as CSSProperties}
               onClick={() => irAArea(null)}
             >
               <span aria-hidden="true">←</span>
@@ -167,7 +167,7 @@ export default function Selector({ onElegir, compacto, excluirId }: Props) {
                 aria-selected={i === cursor}
                 data-i={i}
                 className={`${fila.tipo} ${i === cursor ? "cursor" : ""}`}
-                style={{ ["--c" as string]: fila.a.color }}
+                style={varsDeArea(fila.a) as CSSProperties}
                 onPointerMove={() => setCursor(i)}
                 onClick={() => elegir(fila)}
               >
