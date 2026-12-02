@@ -144,6 +144,14 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   exporta estática (`output: "export"` en `next.config.ts`); por eso se quitaron
   `cacheComponents` y `partialPrefetching`, que activan PPR y no son compatibles con export.
   Sin export, Netlify publicaba la carpeta de build en bruto y el sitio daba 404.
+- **Vista previa al compartir el enlace** (pedido del cliente, 2026-12-02): WhatsApp no acepta SVG
+  en `og:image`, así que `app/opengraph-image.png` es un PNG de 600×600 generado desde
+  `public/logo.svg` (logo centrado sobre blanco; el PNG incrustado en el SVG trae un recuadro
+  gris arriba a la derecha que se blanqueó). Es cuadrado a propósito: así WhatsApp lo muestra
+  como miniatura a la izquierda del texto (una imagen 1,91:1 sale grande arriba). La URL
+  absoluta sale de `metadataBase` en `app/layout.tsx`, con las variables de Netlify (`URL` en
+  producción, `DEPLOY_PRIME_URL` en `dev`). WhatsApp guarda en caché la vista previa de cada
+  URL: para probar un cambio, comparte el enlace con algo como `?v=2`.
 - **Créditos de Netlify** (cuenta en plan Free, revisado el 2026-12-02): 300 créditos al mes, sin
   acumular, y cada deploy de producción exitoso cuesta 15 (≈ 20 deploys al mes). Si se agotan,
   todos los sitios de la cuenta quedan pausados hasta el siguiente ciclo. Los builds fallidos, los
