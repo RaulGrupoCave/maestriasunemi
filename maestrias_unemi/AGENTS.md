@@ -13,7 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Landing de una sola página, estilo Prezi: un lienzo con las 68 maestrías de Postgrado UNEMI
 agrupadas por área. El recorrido tiene tres niveles: portada (grid de áreas) → área (zoom al
 grupo, aún desenfocado, con el grid de sus maestrías) → maestría (zoom hasta su burbuja, con la
-ficha completa, el simulador de cuotas y la semana de estudio sugerida).
+ficha y el simulador de cuotas).
 
 Antes de trabajar lee `PLAN.md` (qué está hecho y qué falta) y `MEMORY.md` (decisiones y
 supuestos que no se deducen del código). Actualiza ambos cuando cambie algo de eso.
@@ -36,12 +36,13 @@ npm run datos    # copia ../datos/maestrias.json a data/maestrias.json
 | `lib/programas.ts` | Tipos, áreas (color, posición, giro), posición de cada burbuja, formato de dinero y fechas. |
 | `lib/cuotas.ts` | Plan de pagos (función pura). |
 | `lib/estudio.ts` | Parser del texto de `horario`, niveles de estudio, jornadas de trabajo y reparto de la semana. |
-| `components/Experience.tsx` | Estado global (`Vista`: inicio, área o programa), cámara del lienzo, vuelo y enlaces `#a=<índice>` / `#m=<id>`. |
+| `components/Experience.tsx` | Estado global (`Vista`: inicio, área o programa), cámara del lienzo, vuelo, enlaces `#a=<índice>` / `#m=<id>` y el logo de la portada. |
 | `components/Hero.tsx` | Portada con el grid de áreas (paso 1). |
 | `components/AreaPanel.tsx` | Grid de maestrías del área elegida (paso 2). |
+| `components/Logo.tsx` | Logo de UNEMI (`public/logo.svg`), botón que lleva a la portada. |
 | `components/Selector.tsx` | Buscador compacto de la barra de la ficha, para saltar a otra maestría. |
 | `components/ProgramDetail.tsx` | Ficha de la maestría con todos los campos. |
-| `components/CuotasSimulator.tsx`, `StudyPlanner.tsx` | Los dos simuladores. |
+| `components/CuotasSimulator.tsx` | Simulador de cuotas. (`StudyPlanner.tsx` ya no se usa.) |
 | `components/WhatsappFlotante.tsx`, `lib/contacto.ts` | Botón flotante de inscripción: elegir cuotas y abrir el chat de WhatsApp. |
 | `app/globals.css` | Todos los estilos (CSS plano con variables, sin Tailwind). |
 

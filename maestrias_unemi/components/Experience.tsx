@@ -13,6 +13,7 @@ import {
 } from "@/lib/programas";
 import AreaPanel from "./AreaPanel";
 import Hero from "./Hero";
+import Logo from "./Logo";
 import ProgramDetail from "./ProgramDetail";
 import WhatsappFlotante from "./WhatsappFlotante";
 
@@ -260,6 +261,7 @@ export default function Experience() {
           area={a}
           visible={vista.tipo === "area" && vista.area === i}
           onVolver={() => elegir(INICIO)}
+          onInicio={() => elegir(INICIO)}
           onElegir={irAPrograma}
         />
       ))}
@@ -270,9 +272,16 @@ export default function Experience() {
           programa={programa}
           visible={llegada}
           onVolver={subir}
+          onInicio={() => elegir(INICIO)}
           onElegir={irAPrograma}
         />
       )}
+
+      {/* Logo de la portada. En el área y en la ficha el logo va dentro de cada vista,
+          alineado con su texto. */}
+      <header className={`marca ${vista.tipo === "inicio" ? "visible" : ""}`} inert={vista.tipo !== "inicio"}>
+        <Logo onInicio={() => elegir(INICIO)} />
+      </header>
 
       {programa && (
         <WhatsappFlotante

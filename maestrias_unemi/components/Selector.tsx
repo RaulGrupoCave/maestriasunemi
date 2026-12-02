@@ -189,6 +189,9 @@ export default function Selector({ onElegir, compacto, excluirId }: Props) {
                       {!area && `${fila.a.corto} · `}
                       {fila.p.modalidad} · {dinero(fila.p.precio_usd)}
                     </span>
+                    <span className="op-mas">
+                      Ver más información <span aria-hidden="true">→</span>
+                    </span>
                   </>
                 )}
               </li>

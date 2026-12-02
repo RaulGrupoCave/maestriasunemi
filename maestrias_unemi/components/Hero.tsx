@@ -19,11 +19,11 @@ export default function Hero({ visible, onArea }: Props) {
         Posgrado <em>UNEMI</em>
       </h1>
       <p className="hero-bajada">
-        {lista.length} maestrías en {AREAS.length} áreas. Elige un área para ver sus maestrías,
-        simular tus cuotas y saber cuántas horas a la semana necesitas.
+        Tu maestría está a tres clics. Toca el área que más te guste, elige tu maestría y mira
+        al instante cuánto pagarías por cuotas. Tenemos {lista.length} maestrías esperándote.
       </p>
 
-      <h2 className="hero-paso">¿Qué área te interesa?</h2>
+      <h2 className="hero-paso">Empieza aquí: toca un área 👇</h2>
       <div className="areas-grid">
         {AREAS.map((a, i) => (
           <button
@@ -34,11 +34,13 @@ export default function Hero({ visible, onArea }: Props) {
             onClick={() => onArea(i)}
           >
             <span className="area-nombre">{a.corto}</span>
-            <span className="area-meta">
-              {cantidad[i]} {cantidad[i] === 1 ? "maestría" : "maestrías"}
-            </span>
-            <span className="area-flecha" aria-hidden="true">
-              →
+            <span className="area-pie">
+              <span className="area-meta">
+                {cantidad[i]} {cantidad[i] === 1 ? "maestría" : "maestrías"}
+              </span>
+              <span className="area-flecha" aria-hidden="true">
+                →
+              </span>
             </span>
           </button>
         ))}

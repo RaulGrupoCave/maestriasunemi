@@ -9,6 +9,8 @@
   --c: var(--unemi);
   --titulos: var(--font-titulos), system-ui, sans-serif;
   --texto: var(--font-texto), system-ui, sans-serif;
+  /* Alto de la franja fija con el logo; las capas empiezan debajo de ella. */
+  --alto-marca: 60px;
   color-scheme: light;
 }
 
@@ -139,11 +141,58 @@ a {
   background: color-mix(in srgb, var(--c) 35%, #fff);
 }
 
+/* ---------- Franja con el logo de UNEMI ---------- */
+
+.marca {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: var(--alto-marca);
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(16px, 4vw, 40px);
+  background: transparent;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s 0.35s;
+}
+
+/* Solo en la portada; en el área y en la ficha el logo va dentro de la vista. */
+.marca.visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease 0.3s;
+}
+
+.marca-logo {
+  display: block;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* Fila del logo dentro del panel de área y de la ficha: mismo alto que la franja de la
+   portada, así el texto de debajo queda donde estaba. */
+.vista-logo {
+  height: var(--alto-marca);
+}
+
+/* El SVG trae aire transparente arriba y abajo (≈12 % del alto). */
+.marca-logo img {
+  display: block;
+  width: auto;
+  height: calc(var(--alto-marca) - 8px);
+  margin-top: 4px;
+}
+
 /* ---------- Portada ---------- */
 
 .capa {
   position: absolute;
-  inset: 0;
+  inset: var(--alto-marca) 0 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -257,11 +306,11 @@ a {
 
 .area-tarjeta {
   position: relative;
-  display: grid;
-  gap: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   min-height: 128px;
   padding: 20px 20px 18px;
-  align-content: start;
   text-align: left;
   border-radius: 20px;
   border: 1px solid var(--linea);
@@ -281,12 +330,21 @@ a {
 }
 
 .area-nombre {
-  padding-right: 22px;
   font-family: var(--titulos);
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.01em;
+}
+
+/* Conteo y flecha en una fila pegada al fondo: todas las tarjetas quedan niveladas
+   aunque el nombre del área ocupe una, dos o tres líneas. */
+.area-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
 }
 
 .area-meta {
@@ -295,10 +353,8 @@ a {
 }
 
 .area-flecha {
-  position: absolute;
-  right: 18px;
-  bottom: 14px;
   font-size: 1.2rem;
+  line-height: 1;
   color: var(--c);
   transition: transform 0.25s ease;
 }
@@ -310,6 +366,7 @@ a {
 /* ---------- Paso 2: maestrías del área ---------- */
 
 .panel-area {
+  inset: 0;
   display: block;
   padding: 0;
   text-align: left;
@@ -324,7 +381,12 @@ a {
 .panel-area-cuerpo {
   max-width: 1120px;
   margin: 0 auto;
-  padding: clamp(18px, 4vw, 40px) clamp(16px, 4vw, 40px) 64px;
+  padding: 0 clamp(16px, 4vw, 40px) 64px;
+}
+
+/* Logo arriba y, debajo, el botón con el mismo margen que antes tenía el panel. */
+.panel-area-cuerpo > .volver {
+  margin-top: clamp(18px, 4vw, 40px);
 }
 
 .panel-area h2 {
@@ -389,11 +451,11 @@ a {
   background: var(--linea);
 }
 
+/* La tarjeta no es clicable: solo el botón "Ver más información" abre la ficha. */
 .carrera-tarjeta {
   display: grid;
   grid-template-rows: 1fr auto auto;
-  gap: 8px;
-  min-height: 150px;
+  gap: 10px;
   padding: 18px 20px;
   text-align: left;
   border-radius: 18px;
@@ -401,28 +463,42 @@ a {
   border-left: 5px solid var(--c);
   background: rgba(255, 255, 255, 0.6);
   box-shadow: 0 8px 24px rgba(4, 46, 70, 0.07);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
-}
-
-.carrera-tarjeta:hover {
-  transform: translateY(-3px);
-  background: #fff;
-  box-shadow: 0 16px 36px rgba(4, 46, 70, 0.16);
 }
 
 .carrera-nombre {
+  margin: 0;
   font-family: var(--titulos);
   font-size: 1.02rem;
   font-weight: 700;
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .carrera-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   font-size: 0.84rem;
   color: var(--tenue);
+}
+
+/* El punto va detrás de cada dato para que una línea nueva no empiece con "·". */
+.carrera-meta li:not(:last-child)::after {
+  content: "·";
+  margin: 0 6px;
+}
+
+.carrera-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--linea);
 }
 
 .carrera-precio {
@@ -430,6 +506,36 @@ a {
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--c);
+}
+
+/* Se ve como un enlace de texto, pero sigue siendo un <button>. */
+.carrera-ver {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--c);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+/* El color no cambia al pasar el cursor ni al hacer clic. */
+.carrera-ver:hover,
+.carrera-ver:active,
+.carrera-ver:focus {
+  color: var(--c);
+}
+
+.carrera-ver span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.carrera-ver:hover span {
+  transform: translateX(3px);
 }
 
 /* ---------- Selector de maestría ---------- */
@@ -610,6 +716,35 @@ a {
   color: var(--tenue);
 }
 
+/* Invitación a abrir la ficha: la fila entera ya es clicable, esto solo la rotula. */
+.op-mas {
+  grid-column: 2;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--c) 75%, var(--unemi));
+}
+
+.op-mas span {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.selector li.cursor .op-mas {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.selector li.cursor .op-mas span {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .op-mas span {
+    transition: none;
+  }
+}
+
 .selector.compacto {
   flex: 0 1 22rem;
   min-width: 0;
@@ -661,14 +796,24 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
+  background: color-mix(in srgb, var(--c) 10%, rgba(255, 255, 255, 0.9));
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--linea);
+}
+
+/* Mismo ancho máximo y margen lateral que .ficha-cuerpo. */
+.ficha-barra-cuerpo {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px) 12px;
+}
+
+.ficha-barra-fila {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px clamp(16px, 4vw, 40px);
-  background: color-mix(in srgb, var(--c) 10%, rgba(255, 255, 255, 0.9));
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--linea);
+  padding-top: 12px;
 }
 
 .volver {
@@ -1502,6 +1647,39 @@ a {
 }
 
 @media (max-width: 760px) {
+  :root {
+    --alto-marca: 52px;
+  }
+
+  /* Panel de área: una columna, botón a todo el ancho y fácil de tocar. */
+  .panel-area h2 {
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+  }
+
+  .panel-area p {
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+  }
+
+  .carreras-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .mes-grupo + .mes-grupo {
+    margin-top: 24px;
+  }
+
+  .carrera-tarjeta {
+    padding: 16px;
+  }
+
+  /* Área táctil cómoda sin agrandar el texto. */
+  .carrera-ver {
+    padding: 10px 0;
+  }
+
   .jornada {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

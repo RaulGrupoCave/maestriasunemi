@@ -8,8 +8,9 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
 - El nombre visible es **"Postgrado UNEMI"**. La portada muestra todas las maestrías de fondo,
   desenfocadas, y un grid de áreas para empezar a elegir.
 - La experiencia imita a Prezi: un solo lienzo y una cámara que vuela con zoom hacia la
-  maestría elegida. También se vuela de una maestría a otra (enlaces de homologación y el
-  selector de la barra superior).
+  maestría elegida. También se vuela de una maestría a otra con el selector de la barra
+  superior. (2026-12-02: se quitaron de la ficha la ficha oficial, la homologación y la
+  semana de estudio, por decisión del cliente.)
 - Enlaces directos: `/#a=<índice de área>` y `/#m=<id>`. El botón Atrás del navegador y la
   tecla Escape suben un nivel (maestría → área → portada).
 - Tema claro: fondo claro y letras oscuras. **El color de UNEMI es `#042e46`** (indicado por
@@ -31,6 +32,11 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   Mensaje: "Quiero inscribirme a la <nombre> con esta forma de pago: <n> cuotas." El botón solo
   aparece dentro de la ficha, porque el mensaje necesita el nombre de la maestría (decisión
   propia, no pedida por el cliente).
+
+- Tarjetas de maestría del panel de área (2026-12-02, pedido del cliente): la tarjeta completa
+  **no** es clicable; solo "Ver más información →" abre la ficha. Es un `<button>` con aspecto de enlace de
+  texto subrayado (el cliente no quiere una etiqueta `<a>` ni un botón grande) y su color no
+  cambia al hacer clic. En celular las tarjetas van en una columna.
 
 ## Datos
 
@@ -90,6 +96,14 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   estudia lo que quepa sin avisar; solo se avisa lo que falta en días sin clases.
 
 ## Técnica
+
+- **Logo**: `public/logo.svg` (lo entregó el cliente; es un PNG incrustado en un SVG con aire
+  transparente arriba y abajo), vía `components/Logo.tsx`. En la portada va en `.marca`, una
+  franja de `--alto-marca` (60 px, 52 px en móvil). En el panel de área y en la ficha va dentro
+  de la vista (`.vista-logo`, del mismo alto), encima del botón de volver y alineado con el
+  texto (pedido del cliente, dic. 2026): en la ficha, `.ficha-barra-cuerpo` usa el mismo ancho
+  y margen que `.ficha-cuerpo`. Por eso `.panel-area` y `.ficha` empiezan en `top: 0`; la fila
+  del logo ocupa el lugar que antes dejaba la franja y el texto no se movió.
 
 - Next.js 16 (App Router) + React 19 + TypeScript, CSS plano. Única dependencia extra:
   `d3-interpolate` para la curva del zoom.
