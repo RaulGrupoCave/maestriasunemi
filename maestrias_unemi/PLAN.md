@@ -8,15 +8,15 @@ estudiarla sin dejar su trabajo.
 
 ## Recorrido
 
-1. **Portada.** Título "Postgrado UNEMI", grid con las 5 áreas y, de fondo, el mapa con las 68
-   maestrías agrupadas por área, desenfocado y con un movimiento lento.
+1. **Portada.** Título "¿Qué quieres estudiar?", grid con las 5 áreas y, de fondo, el mapa con
+   las 68 maestrías agrupadas por área, desenfocado y con un movimiento lento.
 2. **Área.** Al elegir un área la cámara hace zoom a su grupo (sigue desenfocado) y aparece el
    grid con sus maestrías: nombre, modalidad, duración, inicio y precio.
 3. **Vuelo.** Al elegir una maestría la cámara hace zoom hasta su burbuja.
 4. **Ficha.** Dentro de la burbuja: datos de la maestría, requisitos, perfil de ingreso,
    asistencia presencial.
-5. **Simula tus cuotas.** Número de cuotas y fecha del primer pago → valor mensual, total,
-   línea de tiempo y tabla de saldos.
+5. **Simula tus cuotas.** Pago inicial (desde $50) y número de cuotas → valor por día y por
+   semana, total, línea de tiempo y tabla de saldos que arranca con el pago inicial.
 
 ## Hecho
 
@@ -36,12 +36,23 @@ estudiarla sin dejar su trabajo.
   chat con el mensaje de inscripción ya escrito.
 - [x] Logo de UNEMI (`public/logo.svg`) en las tres vistas; en el área y en la ficha va sobre
   el botón de volver, alineado con el texto. Al tocarlo vuelve a la portada.
+- [x] Rediseño interactivo (2026-12-02): el mapa responde a la tarjeta de área señalada,
+  puntos por maestría y precio "Desde" en cada área, filtro por modalidad en el panel de
+  área, valor animado y barra de cuotas en el simulador, títulos en Bricolage Grotesque.
+
+- [x] Paleta de marca y "más humanidad" (2026-12-02): papel, azul, naranja y ámbar;
+  garabato por área, trazos de marcador y tarjetas como recortes de papel. Los puntos por
+  maestría de las tarjetas de área se cambiaron por el garabato. Títulos y notas en
+  Montserrat y precio discreto en las tarjetas de maestría (ajustes del cliente, mismo día).
 
 ## Pendiente — necesita respuesta del cliente
 
-- [ ] **Plan de pagos real:** ¿hay intereses, matrícula, valor de reserva (las fichas dicen
-      "Reserva con 100 USD") o un máximo de cuotas? Hoy es una simulación sin intereses.
-- [ ] **Marca:** tipografía oficial de UNEMI Posgrados (el logo y el color `#042e46` ya están).
+- [ ] **Plan de pagos real:** ¿hay intereses, matrícula o un máximo de cuotas? Hoy es una
+      simulación sin intereses con pago inicial desde $50 (pedido del cliente, 2026-12-02).
+      Aclarar si ese pago inicial es la "Reserva con 100 USD" que dicen las fichas.
+- [ ] **Marca:** tipografía oficial de UNEMI Posgrados (el logo y la paleta ya están). Validar
+      el título de la portada ("¿Qué quieres estudiar?" reemplazó a "Posgrado UNEMI") y que
+      las áreas ya no tengan un color propio cada una.
 - [ ] **Horas de estudio:** validar las horas diarias (1 / 2 / 4 h) con coordinación académica.
 - [ ] **Datos por corregir en origen:** modalidades que no coinciden con la ficha, cohortes
       contradictorias y los dos programas sin ficha (ver `MEMORY.md`).

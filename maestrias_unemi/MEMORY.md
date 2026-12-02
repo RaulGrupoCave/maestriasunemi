@@ -13,10 +13,54 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   semana de estudio, por decisión del cliente.)
 - Enlaces directos: `/#a=<índice de área>` y `/#m=<id>`. El botón Atrás del navegador y la
   tecla Escape suben un nivel (maestría → área → portada).
-- Tema claro: fondo claro y letras oscuras. **El color de UNEMI es `#042e46`** (indicado por
-  el cliente el 2026-12-01; la primera versión era oscura y se descartó). Los colores de área
-  y las tipografías (Sora + Inter) siguen siendo una propuesta: no hay logo ni manual de marca
-  en el repositorio.
+- Tema claro: fondo claro y letras oscuras (la primera versión era oscura y se descartó).
+- **Paleta de marca** (la dio el cliente el 2026-12-02, con el pedido "dale vida, más
+  humanidad y personalidad"): `#fdfdfd`, `#002e45`, `#eb7b17` y `#e08700`, este último "solo
+  un 10 %". Reemplaza al azul `#042e46` y a los cinco colores de área de la primera propuesta.
+  Decisiones propias al aplicarla, sin validar con el cliente:
+  - Las áreas ya no tienen un color cada una: alternan azul y naranja (Educación, Salud y
+    Derecho en azul; Negocios y Ciencias en naranja). Lo que las distingue es su garabato.
+    Naranja y ámbar son demasiado parecidos para ser dos áreas distintas; por eso el ámbar
+    quedó como "segundo pase del marcador": relleno al señalar una tarjeta naranja, vistos
+    de los requisitos y el borde al señalar un filtro.
+  - Contraste medido: blanco sobre naranja 2,9:1 y naranja sobre papel 2,8:1 (no pasan);
+    azul sobre naranja 5,0:1 y naranja sobre azul 5,0:1 (pasan). De ahí que sobre naranja
+    el texto vaya en azul y que sobre papel el naranja solo se use en trazos y rellenos.
+  - Portada: el título pasó de "Posgrado UNEMI" a la pregunta "¿Qué quieres estudiar?"
+    (las tarjetas de área son las respuestas); el nombre va al inicio de la bajada. Se
+    quitaron los puntos por maestría de las tarjetas: en su lugar va el garabato del área.
+  - Tipografía: **títulos y notas cortas en Montserrat** (pedido del cliente el 2026-12-02,
+    tras ver la primera versión: pidió cambiar la letra cursiva — era Playwrite CO — por
+    Montserrat y un título de portada "más minimalista" que la Bricolage condensada en peso
+    800; Montserrat para los títulos fue elección propia). El texto corrido sigue en
+    Bricolage Grotesque (antes Inter); el cliente no ha opinado sobre él.
+  - Precio en las tarjetas de maestría del panel de área: el cliente pidió resaltarlo de
+    forma menos llamativa (era 1,25 rem en peso 800). Ahora va en una pastilla gris azulada,
+    a 0,95 rem y peso 600.
+  - Las tarjetas son "recortes de papel": borde de tinta y sombra plena desplazada, sin
+    difuminar. En la ficha solo el simulador lleva esa sombra, para que destaque.
+  - El valor por día o por semana del simulador va rodeado con un círculo de marcador que se
+    vuelve a dibujar al cambiar el periodo o el número de cuotas.
+- **Colores fuertes** (pedido del cliente, 2026-12-02): menos transparencia y colores plenos.
+  Burbujas, tarjetas de área y fondo de la ficha usan el color del área sólido con texto
+  blanco; las tarjetas de maestría y la barra de la ficha son blancas opacas (la barra queda
+  blanca porque el logo es azul oscuro y no se lee sobre el color). El velo del panel de área
+  (80 %) se mantiene: sin él el texto no se lee sobre el mapa. En la portada el cliente pidió
+  quitar la transparencia: ya no hay velo; el contenido va en un panel blanco opaco
+  (`.hero-caja`) y la franja del logo también es blanca opaca. Desde la paleta de marca,
+  "blanco" es el papel `#fdfdfd` y el color del área puede ser azul o naranja.
+- **Rediseño interactivo** (2026-12-02, pedido "más interactivo y estético"; decisiones
+  propias, sin validar con el cliente):
+  - Portada: al señalar una tarjeta de área (cursor o foco) su grupo del mapa se enciende, los
+    otros se apagan y la cámara se inclina hacia él (`asomar` en `Experience.tsx`, atributo
+    `data-asoma` en `.escena`; la inclinación se suma a la deriva sin pasar por React). Las
+    otras tarjetas **no** se atenúan: el cliente pidió colores plenos.
+  - Cada tarjeta de área muestra el precio más bajo ("Desde $…"). Se quitaron la flecha, el
+    emoji y el rótulo en mayúsculas de la portada. (Los puntos por maestría se quitaron el
+    mismo día, con la paleta de marca.)
+  - Panel de área: filtro por modalidad (solo si el área tiene más de una).
+  - Simulador: el valor principal se anima al cambiar (`useNumeroAnimado`) y hay una barra
+    con un tramo por cuota. Ninguno de los dos muestra el valor mensual.
 - La selección es en dos pasos con tarjetas: primero un grid de áreas y luego el grid de
   maestrías del área. Al elegir área la cámara hace zoom al grupo pero el mapa sigue
   desenfocado; solo se enfoca al entrar a una maestría. El cliente pidió esto porque el
@@ -72,6 +116,14 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   (`precio_contado_usd`, `descuento_contado_pct`). El primer pago por defecto es
   `fecha_inicio_programa` (o la de clases); si ya pasó, hoy. **Pendiente de validar con UNEMI
   el plan de financiamiento real.**
+- **Pago inicial** (pedido del cliente, 2026-12-02): para inscribirse se hace un pago inicial
+  desde $50 (`PAGO_INICIAL_MINIMO` en `lib/cuotas.ts`), que la persona elige en el simulador.
+  Las cuotas reparten el saldo (precio − pago inicial). En la tabla, la fila "Inicial" va con
+  la fecha de hoy y el "Pagado" de cada cuota lo incluye. La primera cuota sigue siendo el inicio
+  del programa; si ya pasó, un mes después de hoy (antes era hoy, pero hoy se hace el pago
+  inicial). El tope (dejar al menos $1 por cuota) es técnico, no de UNEMI. Un valor fuera de
+  rango muestra "Entre $50 y $X", se calcula con el valor ajustado y se corrige al salir del
+  campo. El botón de WhatsApp no envía el pago inicial.
 - **Solo maestrías por iniciar** (pedido del cliente, 2026-12-01): la portada y el panel de
   área ocultan las que ya empezaron según `fecha_inicio_programa` (si viene vacía, la de
   clases) comparada con la fecha del navegador (`yaInicio`/`vigentes` en `lib/programas.ts`,
@@ -117,3 +169,24 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   exporta estática (`output: "export"` en `next.config.ts`); por eso se quitaron
   `cacheComponents` y `partialPrefetching`, que activan PPR y no son compatibles con export.
   Sin export, Netlify publicaba la carpeta de build en bruto y el sitio daba 404.
+- **Vista previa al compartir el enlace** (pedido del cliente, 2026-12-02): WhatsApp no acepta SVG
+  en `og:image`, así que `app/opengraph-image.png` es un PNG de 600×600 generado desde
+  `public/logo.svg` (logo centrado sobre blanco; el PNG incrustado en el SVG trae un recuadro
+  gris arriba a la derecha que se blanqueó). Es cuadrado a propósito: así WhatsApp lo muestra
+  como miniatura a la izquierda del texto (una imagen 1,91:1 sale grande arriba). La URL
+  absoluta sale de `metadataBase` en `app/layout.tsx`, con las variables de Netlify (`URL` en
+  producción, `DEPLOY_PRIME_URL` en `dev`). WhatsApp guarda en caché la vista previa de cada
+  URL: para probar un cambio, comparte el enlace con algo como `?v=2`.
+- **Créditos de Netlify** (cuenta en plan Free, revisado el 2026-12-02): 300 créditos al mes, sin
+  acumular, y cada deploy de producción exitoso cuesta 15 (≈ 20 deploys al mes). Si se agotan,
+  todos los sitios de la cuenta quedan pausados hasta el siguiente ciclo. Los builds fallidos, los
+  rollbacks y los branch deploys no cuestan (las visitas sí: 20 créditos/GB y 2 por 10 000
+  peticiones; una visita completa pesa ≈ 0,9 MB). Para no gastarlos:
+  - Se trabaja en la rama `dev`. Netlify tiene `allowed_branches: ["main", "dev"]` (activado el
+    2026-12-02 a pedido del usuario), así que cada push a `dev` publica un branch deploy gratis en
+    `https://dev--maestriasunemi.netlify.app`, que es la URL que revisa el equipo desde fuera.
+    Cuando lo aprueban, se fusiona `dev` en `main`: un solo deploy de producción.
+  - `ignore` en `../netlify.toml` cancela el build si el commit solo cambia `*.md`, `.claude/`,
+    `.vscode/` o archivos fuera de `maestrias_unemi/` (por ejemplo `../datos/` antes de `npm run datos`).
+  - `[skip netlify]` en el mensaje del commit salta el build de ese push.
+  - No usar "Stop builds" + `netlify deploy --prod`: el deploy desde la CLI también cuesta 15.

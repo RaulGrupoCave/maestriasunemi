@@ -4,6 +4,10 @@
   base = "maestrias_unemi"
   command = "npm run build"
   publish = "out"
+  # Cada deploy de producción cuesta 15 créditos (plan Free: 300 al mes). Este comando corre
+  # dentro de base: si entre el último deploy y este commit no cambió nada de la app (sin contar
+  # *.md, .claude/ ni .vscode/), sale con 0 y Netlify cancela el build sin cobrarlo.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)*.md' ':(exclude).claude' ':(exclude).vscode'"
 
 [build.environment]
   NODE_VERSION = "22"
