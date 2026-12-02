@@ -1227,6 +1227,49 @@ a {
   flex: none;
 }
 
+/* Pago inicial y número de cuotas, uno junto al otro arriba a la derecha. */
+.simulador-campos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.campo-inicial small {
+  font-size: 0.75rem;
+}
+
+.campo-inicial small.alerta {
+  color: #8a3a08;
+  font-weight: 600;
+}
+
+/* El "$" va dentro de la caja del campo. */
+.con-moneda {
+  position: relative;
+  display: block;
+}
+
+.con-moneda::before {
+  content: "$";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  color: var(--tinta);
+  pointer-events: none;
+}
+
+.campo-fecha.campo-inicial input {
+  width: 130px;
+  padding-left: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.campo-inicial input[aria-invalid="true"] {
+  border-color: #c2520f;
+}
+
 .segmentos.periodos {
   margin-top: 22px;
 }
@@ -1459,6 +1502,10 @@ a {
 
 .tabla-pagos .anio-corto {
   display: none;
+}
+
+.tabla-pagos .fila-inicial td {
+  font-weight: 700;
 }
 
 .tabla-pagos th:nth-child(-n + 2),
@@ -1837,6 +1884,23 @@ a {
   }
 
   .jornada select {
+    font-size: 1rem; /* 16 px: evita el zoom automático de iOS */
+  }
+
+  /* Simulador: los dos campos bajan debajo del título y se reparten el ancho. */
+  .simulador-cabecera {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .simulador-campos > .campo-fecha {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .simulador-campos input,
+  .simulador-campos select {
+    width: 100%;
     font-size: 1rem; /* 16 px: evita el zoom automático de iOS */
   }
 

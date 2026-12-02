@@ -91,6 +91,14 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   (`precio_contado_usd`, `descuento_contado_pct`). El primer pago por defecto es
   `fecha_inicio_programa` (o la de clases); si ya pasó, hoy. **Pendiente de validar con UNEMI
   el plan de financiamiento real.**
+- **Pago inicial** (pedido del cliente, 2026-12-02): para inscribirse se hace un pago inicial
+  desde $50 (`PAGO_INICIAL_MINIMO` en `lib/cuotas.ts`), que la persona elige en el simulador.
+  Las cuotas reparten el saldo (precio − pago inicial). En la tabla, la fila "Inicial" va con
+  la fecha de hoy y el "Pagado" de cada cuota lo incluye. La primera cuota sigue siendo el inicio
+  del programa; si ya pasó, un mes después de hoy (antes era hoy, pero hoy se hace el pago
+  inicial). El tope (dejar al menos $1 por cuota) es técnico, no de UNEMI. Un valor fuera de
+  rango muestra "Entre $50 y $X", se calcula con el valor ajustado y se corrige al salir del
+  campo. El botón de WhatsApp no envía el pago inicial.
 - **Solo maestrías por iniciar** (pedido del cliente, 2026-12-01): la portada y el panel de
   área ocultan las que ya empezaron según `fecha_inicio_programa` (si viene vacía, la de
   clases) comparada con la fecha del navegador (`yaInicio`/`vigentes` en `lib/programas.ts`,

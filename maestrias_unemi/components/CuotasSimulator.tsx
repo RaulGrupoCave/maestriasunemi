@@ -1,7 +1,16 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { type Periodo, equivalente, opcionesCuotas, planDePago } from "@/lib/cuotas";
+import {
+  PAGO_INICIAL_MINIMO,
+  type Periodo,
+  ajustarPagoInicial,
+  equivalente,
+  opcionesCuotas,
+  pagoInicialMaximo,
+  planDePago,
+  sumarMeses,
+} from "@/lib/cuotas";
 import {
   type Programa,
   dinero,
@@ -11,12 +20,19 @@ import {
 } from "@/lib/programas";
 import { useNumeroAnimado } from "./useNumeroAnimado";
 
-/** Primer pago: el inicio del programa (o de clases); si ya pasó, hoy. */
-function primerPago(p: Programa): Date {
+function hoySinHora(): Date {
   const hoy = new Date();
   hoy.setHours(0, 0, 0, 0);
+  return hoy;
+}
+
+/**
+ * Primera cuota: el inicio del programa (o de clases). Si ya pasó, un mes después de hoy,
+ * porque hoy se hace el pago inicial.
+ */
+function primeraCuota(p: Programa, hoy: Date): Date {
   const inicio = parseFecha(p.fecha_inicio_programa) ?? parseFecha(p.fecha_inicio_clases);
-  return inicio && inicio > hoy ? inicio : hoy;
+  return inicio && inicio > hoy ? inicio : sumarMeses(hoy, 1);
 }
 
 const PERIODOS: { id: Periodo; nombre: string; titulo: string }[] = [
@@ -28,10 +44,20 @@ export default function CuotasSimulator({ programa: p }: { programa: Programa })
   const meses = mesesDuracion(p);
   const opciones = useMemo(() => opcionesCuotas(meses), [meses]);
   const [cuotas, setCuotas] = useState(() => opciones[opciones.length - 1]);
-  const [inicio] = useState(() => primerPago(p));
+  const [hoy] = useState(hoySinHora);
+  const [inicio] = useState(() => primeraCuota(p, hoy));
   const [periodo, setPeriodo] = useState<Periodo>("dia");
+  // Se guarda el texto tal cual se escribe; el plan usa el valor ajustado a los límites.
+  const [textoInicial, setTextoInicial] = useState(String(PAGO_INICIAL_MINIMO));
+  const escrito = Number.parseFloat(textoInicial.replace(",", "."));
+  const inicial = ajustarPagoInicial(escrito, p.precio_usd, cuotas);
+  const maximo = pagoInicialMaximo(p.precio_usd, cuotas);
+  const fueraDeRango = textoInicial !== "" && escrito !== inicial;
 
-  const plan = useMemo(() => planDePago(p.precio_usd, cuotas, inicio), [p, cuotas, inicio]);
+  const plan = useMemo(
+    () => planDePago(p.precio_usd, cuotas, inicio, inicial),
+    [p, cuotas, inicio, inicial],
+  );
 
   const ultima = plan.cuotas[plan.cuotas.length - 1];
   const mensual = plan.cuotas[0].monto;
@@ -45,16 +71,40 @@ export default function CuotasSimulator({ programa: p }: { programa: Programa })
           <h2>Simula tus cuotas</h2>
           <p className="tenue">Mira cuánto representa la maestría en tu día a día.</p>
         </div>
-        <label className="campo-fecha">
-          <span>Número de cuotas</span>
-          <select value={cuotas} onChange={(e) => setCuotas(Number(e.target.value))}>
-            {opciones.map((n) => (
-              <option key={n} value={n}>
-                {n} cuotas
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="simulador-campos">
+          <label className="campo-fecha campo-inicial">
+            <span>Pago inicial</span>
+            <span className="con-moneda">
+              <input
+                type="number"
+                inputMode="decimal"
+                min={PAGO_INICIAL_MINIMO}
+                max={maximo}
+                step={10}
+                value={textoInicial}
+                aria-describedby="nota-inicial"
+                aria-invalid={fueraDeRango}
+                onChange={(e) => setTextoInicial(e.target.value)}
+                onBlur={() => setTextoInicial(String(inicial))}
+              />
+            </span>
+            <small id="nota-inicial" className={fueraDeRango ? "alerta" : undefined}>
+              {fueraDeRango
+                ? `Entre ${dinero(PAGO_INICIAL_MINIMO)} y ${dinero(maximo)}`
+                : `Desde ${dinero(PAGO_INICIAL_MINIMO)}`}
+            </small>
+          </label>
+          <label className="campo-fecha">
+            <span>Número de cuotas</span>
+            <select value={cuotas} onChange={(e) => setCuotas(Number(e.target.value))}>
+              {opciones.map((n) => (
+                <option key={n} value={n}>
+                  {n} cuotas
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
 
       <div className="segmentos periodos" role="radiogroup" aria-label="Ver el valor por">
@@ -84,6 +134,10 @@ export default function CuotasSimulator({ programa: p }: { programa: Programa })
           </div>
         ))}
         <div>
+          <span>Pago inicial</span>
+          <b>{dinero(plan.inicial)}</b>
+        </div>
+        <div>
           <span>Total</span>
           <b>{dinero(plan.total)}</b>
         </div>
@@ -105,7 +159,7 @@ export default function CuotasSimulator({ programa: p }: { programa: Programa })
           ))}
         </ol>
         <div className="cuotas-extremos">
-          <span>Primer pago {fechaCorta(plan.cuotas[0].fecha)}</span>
+          <span>Primera cuota {fechaCorta(plan.cuotas[0].fecha)}</span>
           <span>{cuotas} cuotas</span>
         </div>
       </div>
@@ -123,6 +177,17 @@ export default function CuotasSimulator({ programa: p }: { programa: Programa })
             </tr>
           </thead>
           <tbody>
+            <tr className="fila-inicial">
+              <td>Inicial</td>
+              <td>
+                {fechaCorta(hoy).slice(0, -4)}
+                <span className="anio-largo">{hoy.getFullYear()}</span>
+                <span className="anio-corto">{String(hoy.getFullYear()).slice(2)}</span>
+              </td>
+              <td>{dinero(plan.inicial)}</td>
+              <td>{dinero(plan.inicial)}</td>
+              <td>{dinero(plan.saldo)}</td>
+            </tr>
             {plan.cuotas.map((c) => (
               <tr key={c.numero}>
                 <td>{c.numero}</td>
@@ -141,7 +206,8 @@ export default function CuotasSimulator({ programa: p }: { programa: Programa })
       </details>
 
       <p className="aviso">
-        Simulación referencial: reparte el valor de la maestría en cuotas mensuales iguales, sin
+        Simulación referencial: al valor de la maestría se le resta el pago inicial (desde{" "}
+        {dinero(PAGO_INICIAL_MINIMO)}) y el saldo se reparte en cuotas mensuales iguales, sin
         intereses ni recargos. El plan definitivo lo confirma Postgrado UNEMI.
       </p>
     </section>

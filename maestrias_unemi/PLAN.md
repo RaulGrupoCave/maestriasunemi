@@ -15,8 +15,8 @@ estudiarla sin dejar su trabajo.
 3. **Vuelo.** Al elegir una maestría la cámara hace zoom hasta su burbuja.
 4. **Ficha.** Dentro de la burbuja: datos de la maestría, requisitos, perfil de ingreso,
    asistencia presencial.
-5. **Simula tus cuotas.** Número de cuotas y fecha del primer pago → valor mensual, total,
-   línea de tiempo y tabla de saldos.
+5. **Simula tus cuotas.** Pago inicial (desde $50) y número de cuotas → valor por día y por
+   semana, total, línea de tiempo y tabla de saldos que arranca con el pago inicial.
 
 ## Hecho
 
@@ -42,8 +42,9 @@ estudiarla sin dejar su trabajo.
 
 ## Pendiente — necesita respuesta del cliente
 
-- [ ] **Plan de pagos real:** ¿hay intereses, matrícula, valor de reserva (las fichas dicen
-      "Reserva con 100 USD") o un máximo de cuotas? Hoy es una simulación sin intereses.
+- [ ] **Plan de pagos real:** ¿hay intereses, matrícula o un máximo de cuotas? Hoy es una
+      simulación sin intereses con pago inicial desde $50 (pedido del cliente, 2026-12-02).
+      Aclarar si ese pago inicial es la "Reserva con 100 USD" que dicen las fichas.
 - [ ] **Marca:** tipografía oficial de UNEMI Posgrados (el logo y el color `#042e46` ya están).
 - [ ] **Horas de estudio:** validar las horas diarias (1 / 2 / 4 h) con coordinación académica.
 - [ ] **Datos por corregir en origen:** modalidades que no coinciden con la ficha, cohortes
