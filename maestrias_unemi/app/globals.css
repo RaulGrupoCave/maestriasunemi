@@ -622,8 +622,11 @@ a {
   }
 }
 
-/* La tarjeta no es clicable: solo el botón "Ver más información" abre la ficha. */
+/* Toda la tarjeta abre la ficha: el ::after del botón "Ver más información" la cubre
+   entera, así hay un solo control accesible y no botones anidados. */
 .carrera-tarjeta {
+  position: relative;
+  cursor: pointer;
   display: grid;
   grid-template-rows: 1fr auto auto;
   gap: 10px;
@@ -639,7 +642,8 @@ a {
     box-shadow 0.25s ease;
 }
 
-.carrera-tarjeta:hover {
+.carrera-tarjeta:hover,
+.carrera-tarjeta:focus-within {
   transform: translate(-2px, -3px);
   box-shadow: 7px 9px 0 var(--c);
 }
@@ -705,6 +709,25 @@ a {
   text-decoration-thickness: 2.5px;
   text-underline-offset: 5px;
   white-space: nowrap;
+  cursor: pointer;
+}
+
+.carrera-ver::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* El anillo de foco rodea la tarjeta entera, no solo el texto del botón. */
+.carrera-ver:focus-visible {
+  outline: none;
+}
+
+.carrera-ver:focus-visible::after {
+  border-radius: 18px;
+  outline: 2.5px solid var(--tinta);
+  outline-offset: 3px;
 }
 
 /* El color no cambia al pasar el cursor ni al hacer clic. */
@@ -719,7 +742,8 @@ a {
   transition: transform 0.2s ease;
 }
 
-.carrera-ver:hover span {
+.carrera-tarjeta:hover .carrera-ver span,
+.carrera-ver:focus-visible span {
   transform: translateX(3px);
 }
 
