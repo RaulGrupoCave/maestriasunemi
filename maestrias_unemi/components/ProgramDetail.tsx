@@ -100,10 +100,10 @@ export default function ProgramDetail({
           </div>
         </dl>
         <CuotasSimulator programa={p} />
-        {/* Beneficio internacional: fuera del simulador y directo sobre el color del área,
-            para que no se confunda con las tarjetas de datos. */}
+        {/* Beneficio internacional: fuera del simulador, en una tarjeta con el mismo canto
+            de recorte que el simulador. */}
         {internacional && (
-          <section className="internacional">
+          <section className="bloque internacional">
             <Globo />
             <div>
               <h2>

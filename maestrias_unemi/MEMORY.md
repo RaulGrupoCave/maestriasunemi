@@ -123,8 +123,9 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
     beneficio debajo. Si se marca "graduado UNEMI", su requisito se suma a la misma lista.
     Vigencia y combinación quedan debajo, en letra pequeña.
   - *Convalidación en Estados Unidos* (pedido del cliente, 2026-12-08: que resalte, fuera y
-    después del simulador): bloque `.internacional` en `ProgramDetail.tsx`, directo sobre el
-    color del área (sin tarjeta), con el trazo `Globo` y el título subrayado en `--realce`.
+    después del simulador): bloque `.internacional` en `ProgramDetail.tsx`: tarjeta de
+    papel con el mismo canto de recorte que el simulador (el cliente lo pidió así tras ver una
+    primera versión sin tarjeta), con el trazo `Globo` y el título subrayado en naranja.
     Solo se muestra mientras los beneficios estén vigentes. El texto sale del documento; no
     se afirma que la convalidación esté garantizada, solo la "posibilidad".
   - Decisiones propias, sin validar: "vigentes 2026" se lee como hasta el 2026-12-31

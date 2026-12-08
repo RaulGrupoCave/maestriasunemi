@@ -1137,27 +1137,25 @@ a {
   padding: 18px 20px;
 }
 
-/* Beneficio internacional: va directo sobre el color del área (como la cabecera), con un
-   globo dibujado a marcador. Es lo único entre las tarjetas de papel que no es tarjeta. */
-.internacional {
+/* Beneficio internacional: tarjeta de papel con el mismo canto de recorte que el simulador
+   y un globo dibujado a marcador. */
+.bloque.internacional {
   display: flex;
   align-items: center;
   gap: clamp(18px, 3vw, 36px);
-  margin: 40px 0 34px;
-  padding: 0 clamp(2px, 2vw, 24px);
-  color: var(--sobre);
+  margin: 28px 0 20px;
+  box-shadow: 7px 8px 0 var(--sombra);
 }
 
 .internacional .globo {
   flex: none;
   width: clamp(72px, 10vw, 116px);
   height: clamp(72px, 10vw, 116px);
-  stroke: var(--realce);
   stroke-width: 2.6;
   transform: rotate(-8deg);
 }
 
-.internacional h2 {
+.bloque.internacional h2 {
   max-width: 24ch;
   margin: 0 0 14px;
   font-family: var(--titulos);
@@ -1178,17 +1176,16 @@ a {
   bottom: -0.28em;
   width: 102%;
   height: 0.3em;
-  stroke: var(--realce);
   stroke-width: 4;
 }
 
-.internacional p {
+.bloque.internacional p {
   max-width: 58ch;
   margin: 0;
   font-size: 1.05rem;
 }
 
-.internacional p.nota {
+.bloque.internacional p.nota {
   margin-top: 8px;
   font-size: 0.88rem;
 }
