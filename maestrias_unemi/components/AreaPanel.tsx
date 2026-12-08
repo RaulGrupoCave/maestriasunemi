@@ -111,7 +111,7 @@ export default function AreaPanel({ area, visible, onVolver, onInicio, onElegir 
                       </ul>
                       <div className="carrera-pie">
                         <span className="carrera-precio">{dinero(p.precio_usd)}</span>
-                        {/* Solo este botón abre la ficha; la tarjeta no es clicable. */}
+                        {/* Su ::after cubre toda la tarjeta: clic en cualquier parte abre la ficha. */}
                         <button
                           type="button"
                           className="carrera-ver"
