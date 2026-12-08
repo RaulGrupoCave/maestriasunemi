@@ -1,4 +1,5 @@
 import { type PlanPago, planDePago } from "./cuotas";
+import { fechaLarga, parseFecha } from "./programas";
 
 /**
  * Beneficios comerciales de Postgrado UNEMI. Fuente: documento "Beneficios vigentes 2026"
@@ -7,9 +8,19 @@ import { type PlanPago, planDePago } from "./cuotas";
  * se rotula "por confirmar".
  */
 
-/** Último día en que aplican: el documento solo dice "vigentes 2026". */
+/**
+ * Último día en que aplican los beneficios, en formato `AAAA-MM-DD` (el documento solo dice
+ * "vigentes 2026"). ES LO ÚNICO QUE HAY QUE CAMBIAR SI SE EXTIENDEN: desde el día siguiente
+ * dejan de mostrarse solos (selector de forma de pago, descuentos, matrícula de graduados y
+ * la tarjeta de convalidación internacional) y, al poner una fecha futura, vuelven a salir.
+ * Los textos de vigencia se escriben a partir de esta fecha.
+ */
 export const VIGENCIA_HASTA = "2026-12-31";
-export const VIGENCIA_TEXTO = "Beneficio comercial vigente durante 2026 (hasta el 31 de diciembre).";
+
+const vence = parseFecha(VIGENCIA_HASTA);
+/** "31 de diciembre de 2026", para los textos. */
+export const VIGENCIA_FECHA = vence ? fechaLarga(vence) : VIGENCIA_HASTA;
+export const VIGENCIA_TEXTO = `Beneficio comercial vigente hasta el ${VIGENCIA_FECHA}.`;
 
 /** ¿Siguen vigentes los beneficios? `hoy` en formato `AAAA-MM-DD`. */
 export function beneficiosVigentes(hoy: string): boolean {
@@ -84,7 +95,7 @@ export const CONVALIDACION_INTERNACIONAL = {
   titulo: "Con posibilidad de convalidación en los Estados Unidos",
   texto:
     "Nuestras maestrías cuentan con esa posibilidad, que te da mayor proyección académica y profesional.",
-  nota: "Beneficio internacional vigente 2026. Pregunta por el proceso a Postgrado UNEMI.",
+  nota: `Beneficio internacional vigente hasta el ${VIGENCIA_FECHA}. Pregunta por el proceso a Postgrado UNEMI.`,
 };
 
 function dolares(n: number): string {

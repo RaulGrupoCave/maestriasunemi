@@ -2109,110 +2109,55 @@ a {
     transform 0.5s ease 0.3s;
 }
 
+/* Todo el conjunto es un enlace: la etiqueta dice lo que se va a enviar y el círculo es el
+   botón de siempre. */
+.whatsapp-enlace {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.whatsapp-etiqueta {
+  display: grid;
+  gap: 1px;
+  max-width: min(250px, calc(100vw - 120px));
+  padding: 8px 14px;
+  border: 2px solid var(--tinta);
+  border-radius: 14px;
+  background: var(--papel);
+  box-shadow: 4px 5px 0 var(--sombra);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.whatsapp-etiqueta b {
+  font-family: var(--titulos);
+  font-size: 0.85rem;
+}
+
 .whatsapp-boton {
+  flex: none;
   display: grid;
   place-items: center;
   width: 60px;
   height: 60px;
-  padding: 0;
-  border: 0;
   border-radius: 50%;
   background: #25d366;
   color: #fff;
-  font-size: 2rem;
-  line-height: 1;
   box-shadow: 0 8px 24px rgba(0, 46, 69, 0.28);
   transition: transform 0.2s;
 }
 
-.whatsapp-boton:hover {
+.whatsapp-enlace:hover .whatsapp-boton {
   transform: scale(1.06);
 }
 
 .whatsapp-boton svg {
   width: 32px;
   height: 32px;
-}
-
-.whatsapp-panel {
-  width: min(340px, calc(100vw - 28px));
-  padding: 20px;
-  border-radius: 20px;
-  border: 2px solid var(--tinta);
-  background: var(--panel);
-  box-shadow: 5px 6px 0 var(--sombra);
-}
-
-.whatsapp-panel h2 {
-  margin: 0;
-  font-family: var(--titulos);
-  font-size: 1.15rem;
-}
-
-.whatsapp-panel p {
-  margin: 0;
-}
-
-.whatsapp-programa {
-  margin-top: 2px !important;
-  font-size: 0.9rem;
-  line-height: 1.35;
-  color: var(--tenue);
-}
-
-.whatsapp-pregunta {
-  margin: 16px 0 8px !important;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.whatsapp-panel .segmentos {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.whatsapp-panel .segmentos button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 58px;
-  padding: 0;
-  border-radius: 14px;
-  font-size: 1.2rem;
-  line-height: 1.1;
-}
-
-.whatsapp-ir {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  margin-top: 14px;
-  border-radius: 999px;
-  background: #128c4a;
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.whatsapp-ir svg {
-  width: 20px;
-  height: 20px;
-}
-
-.whatsapp-ir.inactivo {
-  background: rgba(0, 46, 69, 0.1);
-  color: var(--tenue);
-  cursor: not-allowed;
-}
-
-.whatsapp-nota {
-  margin-top: 10px !important;
-  font-size: 0.78rem;
-  line-height: 1.4;
-  color: var(--tenue);
 }
 
 /* ---------- Pantallas pequeñas ---------- */
@@ -2313,6 +2258,11 @@ a {
   .simulador-campos select {
     width: 100%;
     font-size: 1rem; /* 16 px: evita el zoom automático de iOS */
+  }
+
+  /* WhatsApp: en el teléfono la etiqueta solo dice la forma de pago, para tapar menos. */
+  .whatsapp-etiqueta b {
+    display: none;
   }
 
   /* Beneficios: las opciones y sus tres datos se apilan. */

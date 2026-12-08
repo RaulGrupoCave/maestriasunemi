@@ -32,8 +32,8 @@ estudiarla sin dejar su trabajo.
   maestría". `StudyPlanner.tsx` y `lib/estudio.ts` siguen en el repo sin usarse.
 - [x] Enlaces directos por área y por maestría, botón Atrás y Escape.
 - [x] Adaptación a móvil y a movimiento reducido.
-- [x] Botón flotante de WhatsApp en la ficha: se eligen las cuotas (3, 6, 9 o 12) y abre el
-  chat con el mensaje de inscripción ya escrito.
+- [x] Botón flotante de WhatsApp en la ficha: abre el chat directamente con el beneficio y
+  las cuotas elegidos en el simulador (2026-12-08; antes pedía elegir 3, 6, 9 o 12 cuotas).
 - [x] Logo de UNEMI (`public/logo.svg`) en las tres vistas; en el área y en la ficha va sobre
   el botón de volver, alineado con el texto. Al tocarlo vuelve a la portada.
 - [x] Rediseño interactivo (2026-12-02): el mapa responde a la tarjeta de área señalada,

@@ -69,13 +69,16 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   2026-12-01): al abrirlo lista las áreas y, al elegir una, las maestrías de esa área, siempre
   en formato de lista. Si se escribe sin haber elegido área, busca en todas.
 
-- **Inscripción por WhatsApp** (pedido por el cliente el 2026-12-01): botón flotante abajo a
-  la derecha que abre un chat con **+593 968 366 623** (`lib/contacto.ts`; el número lo dio el
-  cliente, no viene del JSON). Antes de abrir el chat se eligen las cuotas: siempre 3, 6, 9 o
-  12, fijas y sin relación con la duración del programa ni con lo elegido en el simulador.
-  Mensaje: "Quiero inscribirme a la <nombre> con esta forma de pago: <n> cuotas." El botón solo
-  aparece dentro de la ficha, porque el mensaje necesita el nombre de la maestría (decisión
-  propia, no pedida por el cliente).
+- **Inscripción por WhatsApp**: botón flotante abajo a la derecha, solo dentro de la ficha, que
+  abre un chat con **+593 968 366 623** (`lib/contacto.ts`; el número lo dio el cliente, no
+  viene del JSON). Desde el 2026-12-08 (pedido del cliente: no volver a preguntar las cuotas)
+  el botón es un enlace directo y envía lo elegido en el simulador: beneficio, número de
+  cuotas y, si se marcó, graduado UNEMI. Mensaje: "Quiero inscribirme a la <nombre> con esta
+  forma de pago: <beneficio>, <n> cuotas." (de contado: "un solo pago"). Antes abría un panel
+  con cuotas fijas de 3, 6, 9 o 12. La selección viaja por `components/useSeleccionPago.ts`
+  (almacén fuera de React, para no redibujar `Experience`). Decisiones propias: la etiqueta
+  junto al botón que muestra lo que se enviará (en móvil solo la forma de pago) y no enviar
+  la entrada ni el total.
 
 - Tarjetas de maestría del panel de área (2026-12-02, pedido del cliente): la tarjeta completa
   **no** es clicable; solo "Ver más información →" abre la ficha. Es un `<button>` con aspecto de enlace de
@@ -134,8 +137,7 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
     el documento no lo dice con esas palabras. La entrada mínima de $50 se mantiene con el
     bono. El desglose muestra "N de $X" (valor mensual de la cuota), aunque el cliente había
     pedido no mostrar valores por mes; el valor destacado sigue siendo por día o por semana.
-    "Pago inicial" pasó a llamarse "Entrada". El botón de WhatsApp sigue con sus cuotas fijas
-    (3, 6, 9, 12) y no envía el beneficio elegido.
+    "Pago inicial" pasó a llamarse "Entrada".
 - **Una sola fecha en la ficha** (pedido del cliente, 2026-12-08): "Inicio" usa `fechaInicio`
   (inicio del programa o, si falta, de clases), la misma de las tarjetas del área. Elegir la
   del programa y no la de clases fue decisión propia.

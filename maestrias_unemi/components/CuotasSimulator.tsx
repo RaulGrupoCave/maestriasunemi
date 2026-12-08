@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   type FormaPagoId,
   MATRICULA_GRADUADOS,
@@ -29,6 +29,7 @@ import {
 } from "@/lib/programas";
 import { Circulo, Subrayado } from "./Trazos";
 import { useNumeroAnimado } from "./useNumeroAnimado";
+import { publicarSeleccion } from "./useSeleccionPago";
 
 function hoySinHora(): Date {
   const hoy = new Date();
@@ -71,6 +72,15 @@ export default function CuotasSimulator({
   const [elegidas, setElegidas] = useState(meses);
   const cuotas = cuotasAplicables(forma, meses, elegidas);
   const deContado = cuotas === 0;
+  // El botón de WhatsApp envía esto mismo, sin volver a preguntar las cuotas.
+  const hayBeneficios = formas.length > 1;
+  useEffect(() => {
+    publicarSeleccion(p.id, {
+      beneficio: hayBeneficios ? forma.nombre : null,
+      cuotas,
+      graduado: hayBeneficios && graduado,
+    });
+  }, [p.id, hayBeneficios, forma.nombre, cuotas, graduado]);
   const [inicio] = useState(() => primeraCuota(p, hoy));
   const [periodo, setPeriodo] = useState<Periodo>("dia");
   // Se guarda el texto tal cual se escribe; el plan usa el valor ajustado a los límites.

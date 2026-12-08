@@ -1,8 +1,9 @@
 "use client";
 
-import { type CSSProperties, useEffect, useRef, useState } from "react";
-import { CUOTAS_INSCRIPCION, enlaceInscripcion } from "@/lib/contacto";
+import type { CSSProperties } from "react";
+import { enlaceInscripcion, formaDePago } from "@/lib/contacto";
 import { type AreaInfo, type Programa, varsDeArea } from "@/lib/programas";
+import { useSeleccionPago } from "./useSeleccionPago";
 
 interface Props {
   programa: Programa;
@@ -21,89 +22,38 @@ function LogoWhatsapp() {
   );
 }
 
-/** Botón flotante de WhatsApp: primero se eligen las cuotas y luego se abre el chat. */
+/**
+ * Botón flotante de WhatsApp: abre el chat directamente, con el beneficio y las cuotas que
+ * ya se eligieron en el simulador. La etiqueta muestra lo que se va a enviar.
+ */
 export default function WhatsappFlotante({ programa, visible, area }: Props) {
-  const [abierto, setAbierto] = useState(false);
-  const [cuotas, setCuotas] = useState<number | null>(null);
-  const raiz = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!abierto) return;
-    const alPulsarFuera = (e: PointerEvent) => {
-      if (!raiz.current?.contains(e.target as Node)) setAbierto(false);
-    };
-    // En captura: cierra el panel sin que Escape suba además un nivel en el recorrido.
-    const alTeclear = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      e.stopPropagation();
-      setAbierto(false);
-    };
-    document.addEventListener("pointerdown", alPulsarFuera);
-    window.addEventListener("keydown", alTeclear, true);
-    return () => {
-      document.removeEventListener("pointerdown", alPulsarFuera);
-      window.removeEventListener("keydown", alTeclear, true);
-    };
-  }, [abierto]);
+  const seleccion = useSeleccionPago(programa.id);
 
   return (
     <div
-      ref={raiz}
       className={`whatsapp ${visible ? "visible" : ""}`}
       style={varsDeArea(area) as CSSProperties}
       inert={!visible}
     >
-      {abierto && (
-        <div className="whatsapp-panel" role="dialog" aria-label="Inscripción por WhatsApp">
-          <h2>Quiero inscribirme</h2>
-          <p className="whatsapp-programa">{programa.nombre}</p>
-          <p className="whatsapp-pregunta" id="whatsapp-pregunta">
-            ¿En cuántas cuotas te gustaría pagar?
-          </p>
-          <div className="segmentos" role="radiogroup" aria-labelledby="whatsapp-pregunta">
-            {CUOTAS_INSCRIPCION.map((n) => (
-              <button
-                key={n}
-                type="button"
-                role="radio"
-                aria-checked={cuotas === n}
-                className={cuotas === n ? "on" : ""}
-                onClick={() => setCuotas(n)}
-              >
-                {n} <small>cuotas</small>
-              </button>
-            ))}
-          </div>
-          {cuotas ? (
-            <a
-              className="whatsapp-ir"
-              href={enlaceInscripcion(programa.nombre, cuotas)}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setAbierto(false)}
-            >
-              <LogoWhatsapp /> Continuar a WhatsApp
-            </a>
-          ) : (
-            <span className="whatsapp-ir inactivo" aria-disabled="true">
-              <LogoWhatsapp /> Elige tus cuotas
-            </span>
-          )}
-          <p className="whatsapp-nota">
-            Se abrirá un chat con el mensaje ya escrito. La forma de pago definitiva la confirma
-            Postgrado UNEMI.
-          </p>
-        </div>
-      )}
-      <button
-        type="button"
-        className="whatsapp-boton"
-        aria-label={abierto ? "Cerrar" : "Inscribirme por WhatsApp"}
-        aria-expanded={abierto}
-        onClick={() => setAbierto((a) => !a)}
+      <a
+        className="whatsapp-enlace"
+        href={enlaceInscripcion(programa.nombre, seleccion)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={
+          seleccion
+            ? `Inscribirme por WhatsApp con ${formaDePago(seleccion)}`
+            : "Inscribirme por WhatsApp"
+        }
       >
-        {abierto ? <span aria-hidden="true">×</span> : <LogoWhatsapp />}
-      </button>
+        <span className="whatsapp-etiqueta">
+          <b>Inscribirme por WhatsApp</b>
+          {seleccion && <span>{formaDePago(seleccion)}</span>}
+        </span>
+        <span className="whatsapp-boton">
+          <LogoWhatsapp />
+        </span>
+      </a>
     </div>
   );
 }
