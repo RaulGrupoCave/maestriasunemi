@@ -5,8 +5,8 @@ import {
   type Programa,
   areaDe,
   dinero,
+  fechaInicio,
   fechaLarga,
-  parseFecha,
   varsDeArea,
 } from "@/lib/programas";
 import CuotasSimulator from "./CuotasSimulator";
@@ -24,13 +24,10 @@ interface Props {
 
 const POR_CONFIRMAR = "A tu ritmo";
 
-function fecha(iso: string): string {
-  const d = parseFecha(iso);
-  return d ? fechaLarga(d) : POR_CONFIRMAR;
-}
-
 export default function ProgramDetail({ programa: p, visible, onVolver, onInicio, onElegir }: Props) {
   const area = areaDe(p);
+  // Una sola fecha, la misma de las tarjetas del área: inicio del programa (o de clases).
+  const inicio = fechaInicio(p);
   const requisitos = p.requisitos
     .split(";")
     .map((r) => r.trim())
@@ -90,9 +87,8 @@ export default function ProgramDetail({ programa: p, visible, onVolver, onInicio
             <dd className="grande">{p.duracion || POR_CONFIRMAR}</dd>
           </div>
           <div className="ancho">
-            <dt>Inicio de clases</dt>
-            <dd className="grande">{fecha(p.fecha_inicio_clases)}</dd>
-            <dd className="nota">Inicio del programa: {fecha(p.fecha_inicio_programa)}</dd>
+            <dt>Inicio</dt>
+            <dd className="grande">{inicio ? fechaLarga(inicio) : POR_CONFIRMAR}</dd>
           </div>
           <div className="ancho">
             <dt>Horario</dt>

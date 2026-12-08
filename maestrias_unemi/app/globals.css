@@ -1411,6 +1411,193 @@ a {
   border-color: #c2520f;
 }
 
+/* ---------- Beneficios: forma de pago, requisitos y desglose ---------- */
+
+.beneficios {
+  margin-top: 22px;
+}
+
+.bloque .beneficios h3 {
+  margin-top: 0;
+}
+
+.beneficios-opciones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Cada opción es un recorte: lo que se gana, grande; el nombre del beneficio, debajo. */
+.beneficios-opciones button {
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 46, 69, 0.24);
+  background: none;
+  text-align: left;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.beneficios-opciones b {
+  font-family: var(--titulos);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.beneficios-opciones span {
+  font-size: 0.85rem;
+}
+
+.beneficios-opciones button:hover {
+  background: rgba(0, 46, 69, 0.09);
+}
+
+.beneficios-opciones button.on {
+  background: var(--c);
+  border-color: var(--c);
+  color: var(--sobre);
+}
+
+/* Los requisitos son lo que no se puede pasar por alto: recorte con borde de tinta, título
+   subrayado con marcador y un visto por requisito. Vigencia y combinación quedan debajo,
+   en letra pequeña. */
+.requisitos-beneficio {
+  margin-top: 16px;
+  padding: 18px 20px 14px;
+  border: 2px solid var(--tinta);
+  border-radius: 16px;
+}
+
+.bloque .requisitos-beneficio h3 {
+  margin: 0 0 12px;
+  font-family: var(--titulos);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--tinta);
+}
+
+.requisitos-beneficio h3 span {
+  position: relative;
+  display: inline-block;
+}
+
+.requisitos-beneficio .subrayado {
+  position: absolute;
+  left: -1%;
+  bottom: -0.3em;
+  width: 102%;
+  height: 0.4em;
+  stroke-width: 4;
+}
+
+.requisitos-beneficio li {
+  display: grid;
+  gap: 1px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.requisitos-beneficio li b {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.requisitos-beneficio li small {
+  font-size: 0.82rem;
+  color: var(--tenue);
+}
+
+.beneficio-detalle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  margin: 14px 0 0;
+  padding: 0 2px;
+}
+
+.beneficio-detalle dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--tenue);
+}
+
+.beneficio-detalle dd {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.beneficio-extra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin-top: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.beneficio-extra input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--unemi);
+}
+
+.beneficio-extra small {
+  margin-left: 6px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--tenue);
+}
+
+.desglose {
+  max-width: 480px;
+  margin: 22px 0 0;
+}
+
+.desglose > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.desglose dt {
+  font-size: 0.92rem;
+  color: var(--tenue);
+}
+
+.desglose dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.desglose .total {
+  border-bottom: 2px solid var(--tinta);
+}
+
+.desglose .total dt {
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.desglose .total dd {
+  font-family: var(--titulos);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
 .segmentos.periodos {
   margin-top: 22px;
 }
@@ -2073,6 +2260,12 @@ a {
   .simulador-campos select {
     width: 100%;
     font-size: 1rem; /* 16 px: evita el zoom automático de iOS */
+  }
+
+  /* Beneficios: las opciones y sus tres datos se apilan. */
+  .beneficios-opciones,
+  .beneficio-detalle {
+    grid-template-columns: 1fr;
   }
 
   /* Detalle de cuotas: 5 columnas deben caber en ~250 px sin desbordar. */

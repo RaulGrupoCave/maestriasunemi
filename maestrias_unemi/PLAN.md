@@ -15,7 +15,7 @@ estudiarla sin dejar su trabajo.
 3. **Vuelo.** Al elegir una maestría la cámara hace zoom hasta su burbuja.
 4. **Ficha.** Dentro de la burbuja: datos de la maestría, requisitos, perfil de ingreso,
    asistencia presencial.
-5. **Simula tus cuotas.** Pago inicial (desde $50) y número de cuotas → valor por día y por
+5. **Simula tus cuotas.** Forma de pago (beneficio vigente), entrada (desde $50) y número de cuotas → valor por día y por
    semana, total, línea de tiempo y tabla de saldos que arranca con el pago inicial.
 
 ## Hecho
@@ -45,7 +45,14 @@ estudiarla sin dejar su trabajo.
   maestría de las tarjetas de área se cambiaron por el garabato. Títulos y notas en
   Montserrat y precio discreto en las tarjetas de maestría (ajustes del cliente, mismo día).
 
+- [x] Beneficios vigentes 2026 en el simulador (2026-12-08): forma de pago con sus reglas de
+  entrada y plazo, requisitos, vigencia, combinación y desglose del precio. Una sola fecha de
+  inicio en la ficha.
+
 ## Pendiente — necesita respuesta del cliente
+
+- [ ] **Beneficios:** valor de la matrícula (para restarla a graduados UNEMI), si esa
+      exoneración se suma a los descuentos, fecha exacta de fin de vigencia y qué pasa en 2027.
 
 - [ ] **Plan de pagos real:** ¿hay intereses, matrícula o un máximo de cuotas? Hoy es una
       simulación sin intereses con pago inicial desde $50 (pedido del cliente, 2026-12-02).

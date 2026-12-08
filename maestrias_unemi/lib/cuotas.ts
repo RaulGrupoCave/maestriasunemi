@@ -77,10 +77,3 @@ export function equivalente(cuotaMensual: number, periodo: Periodo): number {
   if (periodo === "semana") return (cuotaMensual * 12) / 52;
   return cuotaMensual;
 }
-
-/** Opciones de número de cuotas para un programa de `meses` de duración (sin pago de contado). */
-export function opcionesCuotas(meses: number): number[] {
-  const base = [3, 6, 9, 12, 18, 24].filter((n) => n <= meses);
-  if (!base.includes(meses)) base.push(meses);
-  return base.sort((a, b) => a - b);
-}

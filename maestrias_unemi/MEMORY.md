@@ -105,6 +105,36 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
 
 ## Supuestos (no vienen del JSON)
 
+- **Beneficios vigentes 2026** (`lib/beneficios.ts`; documento "Beneficios vigentes 2026" que
+  entregó el cliente el 2026-12-08, con el pedido de que el cálculo siga las reglas de cada
+  promoción). En el simulador se elige **una** forma de pago, porque cada beneficio económico
+  es una forma de pagar distinta:
+  - *Flexibilidad de pago*: sin descuento, hasta 24 cuotas (3, 6, 9, 12, 18, 24 y la duración
+    del programa). Es la opción por defecto. Antes el plazo se limitaba a la duración.
+  - *Bono de financiamiento*: −$200, solo con 10 cuotas o menos (3, 6, 9, 10).
+  - *Pago de contado*: −25 %, un solo pago; desaparecen entrada, cuotas, valor por día y tabla.
+    **Esto revierte la decisión del 2026-12-01** de no mostrar el precio de contado ni el 25 %.
+  - *Matrícula gratuita para graduados UNEMI*: casilla aparte. El valor de la matrícula no
+    está en el JSON ni en el documento, así que **no se resta nada**; el desglose dice
+    "Exonerada" y una nota lo explica. El documento tampoco dice si se suma a los descuentos:
+    se rotula "confírmalo con Postgrado UNEMI".
+  - Los requisitos van destacados (pedido del cliente, 2026-12-08): un recorte con borde de
+    tinta, título subrayado con marcador y un visto ámbar por requisito, con el nombre del
+    beneficio debajo. Si se marca "graduado UNEMI", su requisito se suma a la misma lista.
+    Vigencia y combinación quedan debajo, en letra pequeña.
+  - *Convalidación en Estados Unidos*: solo una frase en el aviso del simulador.
+  - Decisiones propias, sin validar: "vigentes 2026" se lee como hasta el 2026-12-31
+    (`VIGENCIA_HASTA`); pasado ese día el selector se oculta y queda el plan en cuotas sin
+    descuento. Que contado, bono y plan largo no se combinen sale de sus propias condiciones,
+    el documento no lo dice con esas palabras. La entrada mínima de $50 se mantiene con el
+    bono. El desglose muestra "N de $X" (valor mensual de la cuota), aunque el cliente había
+    pedido no mostrar valores por mes; el valor destacado sigue siendo por día o por semana.
+    "Pago inicial" pasó a llamarse "Entrada". El botón de WhatsApp sigue con sus cuotas fijas
+    (3, 6, 9, 12) y no envía el beneficio elegido.
+- **Una sola fecha en la ficha** (pedido del cliente, 2026-12-08): "Inicio" usa `fechaInicio`
+  (inicio del programa o, si falta, de clases), la misma de las tarjetas del área. Elegir la
+  del programa y no la de clases fue decisión propia.
+
 - **Cuotas** (`lib/cuotas.ts`): el precio de lista se divide en cuotas mensuales iguales, sin
   intereses, matrícula ni valor de reserva. Opciones: 3, 6, 9, 12… hasta la duración del
   programa. El cliente pidió (2026-12-01) quitar el pago de contado del simulador y mostrar
