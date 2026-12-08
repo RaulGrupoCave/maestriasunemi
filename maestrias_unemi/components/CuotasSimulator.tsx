@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import {
-  CONVALIDACION_INTERNACIONAL,
   type FormaPagoId,
   MATRICULA_GRADUADOS,
   VIGENCIA_TEXTO,
@@ -389,7 +388,6 @@ export default function CuotasSimulator({
         se reparte en cuotas mensuales iguales, sin intereses ni recargos. El
         plan definitivo y la aplicación de cada beneficio los confirma Postgrado
         UNEMI.
-        {formas.length > 1 && ` ${CONVALIDACION_INTERNACIONAL}`}
       </p>
     </section>
   );

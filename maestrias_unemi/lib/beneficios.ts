@@ -79,8 +79,13 @@ export const MATRICULA_GRADUADOS = {
   nota: "Exoneración del valor de matrícula en la oferta académica aplicable. Ese valor no está en nuestros datos, por eso no se resta del total de esta simulación.",
 };
 
-export const CONVALIDACION_INTERNACIONAL =
-  "Además, nuestras maestrías cuentan con la posibilidad de convalidación en los Estados Unidos.";
+/** Beneficio internacional: no cambia el precio; va en un bloque propio después del simulador. */
+export const CONVALIDACION_INTERNACIONAL = {
+  titulo: "Con posibilidad de convalidación en los Estados Unidos",
+  texto:
+    "Nuestras maestrías cuentan con esa posibilidad, que te da mayor proyección académica y profesional.",
+  nota: "Beneficio internacional vigente 2026. Pregunta por el proceso a Postgrado UNEMI.",
+};
 
 function dolares(n: number): string {
   return `$${n}`;

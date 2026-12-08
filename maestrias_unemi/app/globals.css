@@ -1137,6 +1137,62 @@ a {
   padding: 18px 20px;
 }
 
+/* Beneficio internacional: va directo sobre el color del área (como la cabecera), con un
+   globo dibujado a marcador. Es lo único entre las tarjetas de papel que no es tarjeta. */
+.internacional {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+  margin: 40px 0 34px;
+  padding: 0 clamp(2px, 2vw, 24px);
+  color: var(--sobre);
+}
+
+.internacional .globo {
+  flex: none;
+  width: clamp(72px, 10vw, 116px);
+  height: clamp(72px, 10vw, 116px);
+  stroke: var(--realce);
+  stroke-width: 2.6;
+  transform: rotate(-8deg);
+}
+
+.internacional h2 {
+  max-width: 24ch;
+  margin: 0 0 14px;
+  font-family: var(--titulos);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.internacional h2 span {
+  position: relative;
+  display: inline-block;
+}
+
+.internacional .subrayado {
+  position: absolute;
+  left: -1%;
+  bottom: -0.28em;
+  width: 102%;
+  height: 0.3em;
+  stroke: var(--realce);
+  stroke-width: 4;
+}
+
+.internacional p {
+  max-width: 58ch;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.internacional p.nota {
+  margin-top: 8px;
+  font-size: 0.88rem;
+}
+
 .datos .ancho {
   grid-column: span 2;
 }
