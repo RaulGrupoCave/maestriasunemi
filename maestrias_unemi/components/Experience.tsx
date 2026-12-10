@@ -16,7 +16,7 @@ import AreaPanel from "./AreaPanel";
 import Hero from "./Hero";
 import Logo from "./Logo";
 import ProgramDetail from "./ProgramDetail";
-import WhatsappFlotante from "./WhatsappFlotante";
+import BotonInscripcion from "./BotonInscripcion";
 
 interface Camara {
   x: number;
@@ -326,7 +326,7 @@ export default function Experience() {
       </header>
 
       {programa && (
-        <WhatsappFlotante
+        <BotonInscripcion
           key={`w${programa.id}`}
           programa={programa}
           visible={llegada}

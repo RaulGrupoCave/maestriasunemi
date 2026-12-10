@@ -1047,7 +1047,7 @@ a {
 .ficha-cuerpo {
   max-width: 1120px;
   margin: 0 auto;
-  padding: clamp(28px, 6vw, 64px) clamp(16px, 4vw, 40px) 80px;
+  padding: clamp(28px, 6vw, 64px) clamp(16px, 4vw, 40px) 130px; /* deja ver el final bajo el botón de inscripción */
   transform: translateY(26px) scale(0.975);
   transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -2080,84 +2080,99 @@ a {
   color: var(--sobre);
 }
 
-/* ---------- Botón flotante de WhatsApp ---------- */
+/* ---------- Botón de inscripción (centrado abajo, abre WhatsApp) ---------- */
 
-.whatsapp {
+.inscripcion {
   position: absolute;
-  right: clamp(14px, 3vw, 28px);
+  left: 50%;
   bottom: clamp(14px, 3vw, 28px);
   z-index: 30;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
+  width: max-content;
+  max-width: calc(100vw - 28px);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(12px);
+  transform: translate(-50%, 16px);
   transition:
     opacity 0.35s ease,
     transform 0.35s ease,
     visibility 0s 0.35s;
 }
 
-.whatsapp.visible {
+.inscripcion.visible {
   opacity: 1;
   visibility: visible;
-  transform: none;
+  transform: translate(-50%, 0);
   transition:
     opacity 0.5s ease 0.3s,
-    transform 0.5s ease 0.3s;
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s;
 }
 
-/* Todo el conjunto es un enlace: la etiqueta dice lo que se va a enviar y el círculo es el
-   botón de siempre. */
-.whatsapp-enlace {
+/* Azul pleno con letra de papel (contraste 13:1), borde de papel y sombra plena del otro
+   color de marca: destaca igual sobre las tarjetas de papel que sobre el color del área.
+   Al pulsar, el botón baja sobre su sombra. */
+.inscripcion-boton {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: var(--tinta);
+  gap: 14px;
+  min-height: 60px;
+  padding: 8px 26px 8px 8px;
+  border: 2.5px solid var(--papel);
+  border-radius: 999px;
+  background: var(--unemi);
+  color: var(--papel);
   text-decoration: none;
+  box-shadow: 5px 6px 0 var(--naranja);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
-.whatsapp-etiqueta {
-  display: grid;
-  gap: 1px;
-  max-width: min(250px, calc(100vw - 120px));
-  padding: 8px 14px;
-  border: 2px solid var(--tinta);
-  border-radius: 14px;
-  background: var(--papel);
-  box-shadow: 4px 5px 0 var(--sombra);
-  font-size: 0.8rem;
-  line-height: 1.3;
-  text-align: right;
+.inscripcion-boton:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 6px 8px 0 var(--naranja);
 }
 
-.whatsapp-etiqueta b {
-  font-family: var(--titulos);
-  font-size: 0.85rem;
+.inscripcion-boton:active {
+  transform: translate(5px, 6px);
+  box-shadow: 0 0 0 var(--naranja);
 }
 
-.whatsapp-boton {
+.inscripcion-boton:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 4px;
+}
+
+.inscripcion-icono {
   flex: none;
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: #25d366;
   color: #fff;
-  box-shadow: 0 8px 24px rgba(0, 46, 69, 0.28);
-  transition: transform 0.2s;
 }
 
-.whatsapp-enlace:hover .whatsapp-boton {
-  transform: scale(1.06);
+.inscripcion-icono svg {
+  width: 24px;
+  height: 24px;
 }
 
-.whatsapp-boton svg {
-  width: 32px;
-  height: 32px;
+.inscripcion-texto {
+  display: grid;
+  gap: 1px;
+  line-height: 1.25;
+}
+
+.inscripcion-texto b {
+  font-family: var(--titulos);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.inscripcion-texto span {
+  font-size: 0.8rem;
+  opacity: 0.8;
 }
 
 /* ---------- Pantallas pequeñas ---------- */
@@ -2260,9 +2275,18 @@ a {
     font-size: 1rem; /* 16 px: evita el zoom automático de iOS */
   }
 
-  /* WhatsApp: en el teléfono la etiqueta solo dice la forma de pago, para tapar menos. */
-  .whatsapp-etiqueta b {
-    display: none;
+  /* Inscripción: en el teléfono el botón ocupa casi todo el ancho, para tocarlo fácil. */
+  .inscripcion {
+    width: calc(100vw - 28px);
+  }
+
+  .inscripcion-boton {
+    gap: 10px;
+    padding-right: 18px;
+  }
+
+  .inscripcion-texto b {
+    font-size: 0.95rem;
   }
 
   /* Beneficios: las opciones y sus tres datos se apilan. */
@@ -2383,8 +2407,8 @@ a {
   .ficha,
   .ficha.visible,
   .ficha-cuerpo,
-  .whatsapp,
-  .whatsapp.visible,
+  .inscripcion,
+  .inscripcion.visible,
   .lienzo,
   .nodo,
   .grupo-titulo,

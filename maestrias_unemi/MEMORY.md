@@ -69,7 +69,14 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   2026-12-01): al abrirlo lista las áreas y, al elegir una, las maestrías de esa área, siempre
   en formato de lista. Si se escribe sin haber elegido área, busca en todas.
 
-- **Inscripción por WhatsApp**: botón flotante abajo a la derecha, solo dentro de la ficha, que
+- **Botón "Quiero inscribirme en esta maestría"** (pedido del cliente, 2026-12-10, para medir
+  conversiones con un píxel de Meta): reemplaza al botón redondo de WhatsApp y va **centrado
+  abajo**, en azul pleno con borde de papel y sombra naranja, para que se vea en áreas azules y
+  naranjas. Sigue abriendo el mismo chat de WhatsApp. Tiene `id="boton-inscripcion"` y, si el
+  código base del píxel (`fbq`) está cargado, envía `Lead` con `content_name` (maestría) y
+  `content_category` (área). **El código base del píxel aún no está instalado**: falta que el
+  cliente entregue el ID del píxel.
+- **Inscripción por WhatsApp** (historia): botón flotante abajo a la derecha, solo dentro de la ficha, que
   abre un chat con **+593 968 366 623** (`lib/contacto.ts`; el número lo dio el cliente, no
   viene del JSON). Desde el 2026-12-08 (pedido del cliente: no volver a preguntar las cuotas)
   el botón es un enlace directo y envía lo elegido en el simulador: beneficio, número de

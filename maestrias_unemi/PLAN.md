@@ -34,6 +34,9 @@ estudiarla sin dejar su trabajo.
 - [x] Adaptación a móvil y a movimiento reducido.
 - [x] Botón flotante de WhatsApp en la ficha: abre el chat directamente con el beneficio y
   las cuotas elegidos en el simulador (2026-12-08; antes pedía elegir 3, 6, 9 o 12 cuotas).
+- [x] Botón "Quiero inscribirme en esta maestría", centrado, en lugar del de WhatsApp, listo
+  para el píxel de Meta (2026-12-10).
+- [ ] Instalar el código base del píxel de Meta en `app/layout.tsx` cuando el cliente dé el ID.
 - [x] Logo de UNEMI (`public/logo.svg`) en las tres vistas; en el área y en la ficha va sobre
   el botón de volver, alineado con el texto. Al tocarlo vuelve a la portada.
 - [x] Rediseño interactivo (2026-12-02): el mapa responde a la tarjeta de área señalada,

@@ -45,7 +45,7 @@ npm run datos    # copia ../datos/maestrias.json a data/maestrias.json
 | `components/Selector.tsx` | Buscador compacto de la barra de la ficha, para saltar a otra maestría. |
 | `components/ProgramDetail.tsx` | Ficha de la maestría con todos los campos. |
 | `components/CuotasSimulator.tsx` | Simulador de cuotas, con la elección del beneficio y el desglose. (`StudyPlanner.tsx` ya no se usa.) |
-| `components/WhatsappFlotante.tsx`, `components/useSeleccionPago.ts`, `lib/contacto.ts` | Botón flotante de inscripción: abre el chat de WhatsApp con el beneficio y las cuotas elegidos en el simulador. |
+| `components/BotonInscripcion.tsx`, `components/useSeleccionPago.ts`, `lib/contacto.ts` | Botón "Quiero inscribirme en esta maestría", centrado abajo en la ficha: abre el chat de WhatsApp con el beneficio y las cuotas elegidos en el simulador y avisa al píxel de Meta (`id="boton-inscripcion"`, evento `Lead`). |
 | `app/globals.css` | Todos los estilos (CSS plano con variables, sin Tailwind). |
 
 ## Reglas de este proyecto

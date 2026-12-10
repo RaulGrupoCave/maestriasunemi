@@ -11,6 +11,9 @@ interface Props {
   area: AreaInfo;
 }
 
+/** Función del píxel de Meta (`fbq`), si el código base del píxel está cargado en la página. */
+type Fbq = (accion: "track", evento: string, datos?: Record<string, unknown>) => void;
+
 function LogoWhatsapp() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -23,35 +26,45 @@ function LogoWhatsapp() {
 }
 
 /**
- * Botón flotante de WhatsApp: abre el chat directamente, con el beneficio y las cuotas que
- * ya se eligieron en el simulador. La etiqueta muestra lo que se va a enviar.
+ * Botón de inscripción, centrado abajo en la ficha. Abre el chat de WhatsApp con el beneficio
+ * y las cuotas elegidos en el simulador.
+ *
+ * Es el punto de conversión para el píxel de Meta: tiene un `id` fijo (`boton-inscripcion`)
+ * para configurarlo desde el administrador de eventos y, si el píxel está cargado, envía el
+ * evento estándar `Lead` al hacer clic.
  */
-export default function WhatsappFlotante({ programa, visible, area }: Props) {
+export default function BotonInscripcion({ programa, visible, area }: Props) {
   const seleccion = useSeleccionPago(programa.id);
+
+  function registrarClic() {
+    const fbq = (window as unknown as { fbq?: Fbq }).fbq;
+    fbq?.("track", "Lead", {
+      content_name: programa.nombre,
+      content_category: programa.area,
+    });
+  }
 
   return (
     <div
-      className={`whatsapp ${visible ? "visible" : ""}`}
+      className={`inscripcion ${visible ? "visible" : ""}`}
       style={varsDeArea(area) as CSSProperties}
       inert={!visible}
     >
       <a
-        className="whatsapp-enlace"
+        id="boton-inscripcion"
+        className="inscripcion-boton"
         href={enlaceInscripcion(programa.nombre, seleccion)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={
-          seleccion
-            ? `Inscribirme por WhatsApp con ${formaDePago(seleccion)}`
-            : "Inscribirme por WhatsApp"
-        }
+        data-maestria={programa.id}
+        onClick={registrarClic}
       >
-        <span className="whatsapp-etiqueta">
-          <b>Inscribirme por WhatsApp</b>
-          {seleccion && <span>{formaDePago(seleccion)}</span>}
-        </span>
-        <span className="whatsapp-boton">
+        <span className="inscripcion-icono">
           <LogoWhatsapp />
+        </span>
+        <span className="inscripcion-texto">
+          <b>Quiero inscribirme en esta maestría</b>
+          {seleccion && <span>{formaDePago(seleccion)}</span>}
         </span>
       </a>
     </div>
