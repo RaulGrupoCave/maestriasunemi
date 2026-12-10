@@ -54,8 +54,8 @@ export const PLAZO_MAXIMO_CUOTAS = 24;
 export const FORMAS_PAGO: FormaPago[] = [
   {
     id: "flexible",
-    nombre: "Flexibilidad de pago",
-    gancho: `Hasta ${PLAZO_MAXIMO_CUOTAS} cuotas`,
+    nombre: `Hasta ${PLAZO_MAXIMO_CUOTAS} cuotas`,
+    gancho: "Flexibilidad de pago",
     requisitos: `Financiar la maestría en un plan de hasta ${PLAZO_MAXIMO_CUOTAS} meses, con cuotas adaptadas a tu capacidad de pago.`,
     combinacion: `No se suma al pago de contado. El bono de financiamiento solo aplica si eliges ${BONO_MAX_CUOTAS} cuotas o menos.`,
     maxCuotas: PLAZO_MAXIMO_CUOTAS,
