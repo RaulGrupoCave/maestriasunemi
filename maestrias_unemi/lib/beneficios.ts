@@ -63,8 +63,8 @@ export const FORMAS_PAGO: FormaPago[] = [
   },
   {
     id: "bono",
-    nombre: "Bono de financiamiento",
-    gancho: `${dolares(BONO_FINANCIAMIENTO_USD)} menos`,
+    nombre: `${dolares(BONO_FINANCIAMIENTO_USD)} menos`,
+    gancho: "Bono de financiamiento",
     requisitos: `Financiar la maestría en ${BONO_MAX_CUOTAS} cuotas o menos.`,
     combinacion: `No se suma al descuento por pago de contado ni a planes de más de ${BONO_MAX_CUOTAS} cuotas.`,
     maxCuotas: BONO_MAX_CUOTAS,
@@ -72,8 +72,8 @@ export const FORMAS_PAGO: FormaPago[] = [
   },
   {
     id: "contado",
-    nombre: "Pago de contado",
-    gancho: `${DESCUENTO_CONTADO_PCT} % menos`,
+    nombre: `${DESCUENTO_CONTADO_PCT} % menos`,
+    gancho: "Pago de contado",
     requisitos: "Pagar el valor completo de la maestría en un solo pago, sin cuotas.",
     combinacion: "No se suma al bono de financiamiento ni a los planes en cuotas.",
     maxCuotas: 0,
