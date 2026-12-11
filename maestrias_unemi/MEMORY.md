@@ -69,13 +69,23 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   2026-12-01): al abrirlo lista las áreas y, al elegir una, las maestrías de esa área, siempre
   en formato de lista. Si se escribe sin haber elegido área, busca en todas.
 
-- **Inscripción por WhatsApp** (pedido por el cliente el 2026-12-01): botón flotante abajo a
-  la derecha que abre un chat con **+593 968 366 623** (`lib/contacto.ts`; el número lo dio el
-  cliente, no viene del JSON). Antes de abrir el chat se eligen las cuotas: siempre 3, 6, 9 o
-  12, fijas y sin relación con la duración del programa ni con lo elegido en el simulador.
-  Mensaje: "Quiero inscribirme a la <nombre> con esta forma de pago: <n> cuotas." El botón solo
-  aparece dentro de la ficha, porque el mensaje necesita el nombre de la maestría (decisión
-  propia, no pedida por el cliente).
+- **Botón "Quiero inscribirme en esta maestría"** (pedido del cliente, 2026-12-10, para medir
+  conversiones con un píxel de Meta): reemplaza al botón redondo de WhatsApp y va **centrado
+  abajo**, en azul pleno con borde de papel y sombra naranja, para que se vea en áreas azules y
+  naranjas. Sigue abriendo el mismo chat de WhatsApp. Tiene `id="boton-inscripcion"` y, si el
+  código base del píxel (`fbq`) está cargado, envía `Lead` con `content_name` (maestría) y
+  `content_category` (área). **El código base del píxel aún no está instalado**: falta que el
+  cliente entregue el ID del píxel.
+- **Inscripción por WhatsApp** (historia): botón flotante abajo a la derecha, solo dentro de la ficha, que
+  abre un chat con **+593 968 366 623** (`lib/contacto.ts`; el número lo dio el cliente, no
+  viene del JSON). Desde el 2026-12-08 (pedido del cliente: no volver a preguntar las cuotas)
+  el botón es un enlace directo y envía lo elegido en el simulador: beneficio, número de
+  cuotas y, si se marcó, graduado UNEMI. Mensaje: "Quiero inscribirme a la <nombre> con esta
+  forma de pago: <beneficio>, <n> cuotas." (de contado: "un solo pago"). Antes abría un panel
+  con cuotas fijas de 3, 6, 9 o 12. La selección viaja por `components/useSeleccionPago.ts`
+  (almacén fuera de React, para no redibujar `Experience`). Decisiones propias: la etiqueta
+  junto al botón que muestra lo que se enviará (en móvil solo la forma de pago) y no enviar
+  la entrada ni el total.
 
 - Tarjetas de maestría del panel de área (2026-12-02, pedido del cliente): la tarjeta completa
   **no** es clicable; solo "Ver más información →" abre la ficha. Es un `<button>` con aspecto de enlace de
@@ -104,6 +114,40 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
 - Las fichas en imagen mencionan "Reserva con 100 USD", pero ese dato no está en el JSON.
 
 ## Supuestos (no vienen del JSON)
+
+- **Beneficios vigentes 2026** (`lib/beneficios.ts`; documento "Beneficios vigentes 2026" que
+  entregó el cliente el 2026-12-08, con el pedido de que el cálculo siga las reglas de cada
+  promoción). En el simulador se elige **una** forma de pago, porque cada beneficio económico
+  es una forma de pagar distinta:
+  - *Flexibilidad de pago*: sin descuento, hasta 24 cuotas (3, 6, 9, 12, 18, 24 y la duración
+    del programa). Es la opción por defecto. Antes el plazo se limitaba a la duración.
+  - *Bono de financiamiento*: −$200, solo con 10 cuotas o menos (3, 6, 9, 10).
+  - *Pago de contado*: −25 %, un solo pago; desaparecen entrada, cuotas, valor por día y tabla.
+    **Esto revierte la decisión del 2026-12-01** de no mostrar el precio de contado ni el 25 %.
+  - *Matrícula gratuita para graduados UNEMI*: casilla aparte. El valor de la matrícula no
+    está en el JSON ni en el documento, así que **no se resta nada**; el desglose dice
+    "Exonerada" y una nota lo explica. El documento tampoco dice si se suma a los descuentos:
+    se rotula "confírmalo con Postgrado UNEMI".
+  - Los requisitos van destacados (pedido del cliente, 2026-12-08): un recorte con borde de
+    tinta, título subrayado con marcador y un visto ámbar por requisito, con el nombre del
+    beneficio debajo. Si se marca "graduado UNEMI", su requisito se suma a la misma lista.
+    Vigencia y combinación quedan debajo, en letra pequeña.
+  - *Convalidación en Estados Unidos* (pedido del cliente, 2026-12-08: que resalte, fuera y
+    después del simulador): bloque `.internacional` en `ProgramDetail.tsx`: tarjeta de
+    papel con el mismo canto de recorte que el simulador (el cliente lo pidió así tras ver una
+    primera versión sin tarjeta), con el trazo `Globo` y el título subrayado en naranja.
+    Solo se muestra mientras los beneficios estén vigentes. El texto sale del documento; no
+    se afirma que la convalidación esté garantizada, solo la "posibilidad".
+  - Decisiones propias, sin validar: "vigentes 2026" se lee como hasta el 2026-12-31
+    (`VIGENCIA_HASTA`); pasado ese día el selector se oculta y queda el plan en cuotas sin
+    descuento. Que contado, bono y plan largo no se combinen sale de sus propias condiciones,
+    el documento no lo dice con esas palabras. La entrada mínima de $50 se mantiene con el
+    bono. El desglose muestra "N de $X" (valor mensual de la cuota), aunque el cliente había
+    pedido no mostrar valores por mes; el valor destacado sigue siendo por día o por semana.
+    "Pago inicial" pasó a llamarse "Entrada".
+- **Una sola fecha en la ficha** (pedido del cliente, 2026-12-08): "Inicio" usa `fechaInicio`
+  (inicio del programa o, si falta, de clases), la misma de las tarjetas del área. Elegir la
+  del programa y no la de clases fue decisión propia.
 
 - **Cuotas** (`lib/cuotas.ts`): el precio de lista se divide en cuotas mensuales iguales, sin
   intereses, matrícula ni valor de reserva. Opciones: 3, 6, 9, 12… hasta la duración del

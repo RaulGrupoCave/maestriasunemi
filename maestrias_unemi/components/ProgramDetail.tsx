@@ -5,14 +5,19 @@ import {
   type Programa,
   areaDe,
   dinero,
+  fechaInicio,
   fechaLarga,
-  parseFecha,
   varsDeArea,
 } from "@/lib/programas";
+import {
+  CONVALIDACION_INTERNACIONAL,
+  beneficiosVigentes,
+} from "@/lib/beneficios";
 import CuotasSimulator from "./CuotasSimulator";
 import Logo from "./Logo";
 import Selector from "./Selector";
-import { Garabato } from "./Trazos";
+import { Garabato, Globo, Subrayado } from "./Trazos";
+import { useHoy } from "./useHoy";
 
 interface Props {
   programa: Programa;
@@ -24,20 +29,27 @@ interface Props {
 
 const POR_CONFIRMAR = "A tu ritmo";
 
-function fecha(iso: string): string {
-  const d = parseFecha(iso);
-  return d ? fechaLarga(d) : POR_CONFIRMAR;
-}
-
-export default function ProgramDetail({ programa: p, visible, onVolver, onInicio, onElegir }: Props) {
+export default function ProgramDetail({
+  programa: p,
+  visible,
+  onVolver,
+  onInicio,
+  onElegir,
+}: Props) {
   const area = areaDe(p);
+  // Una sola fecha, la misma de las tarjetas del área: inicio del programa (o de clases).
+  const inicio = fechaInicio(p);
+  const hoy = useHoy();
+  const internacional = hoy !== null && beneficiosVigentes(hoy);
   const requisitos = p.requisitos
     .split(";")
     .map((r) => r.trim())
     .filter(Boolean);
   const fichaDistinta =
-    p.modalidad_en_ficha && p.modalidad_en_ficha.toLowerCase() !== p.modalidad.toLowerCase();
-  const hayPresencial = p.asistencia_presencial || p.modulos_presenciales.length > 0;
+    p.modalidad_en_ficha &&
+    p.modalidad_en_ficha.toLowerCase() !== p.modalidad.toLowerCase();
+  const hayPresencial =
+    p.asistencia_presencial || p.modulos_presenciales.length > 0;
 
   return (
     <article
@@ -70,7 +82,9 @@ export default function ProgramDetail({ programa: p, visible, onVolver, onInicio
           </p>
           <h1>{p.nombre}</h1>
           {p.resolucion_ces && (
-            <p className="resolucion">Aprobada por el CES · Resolución {p.resolucion_ces}</p>
+            <p className="resolucion">
+              Aprobada por el CES · Resolución {p.resolucion_ces}
+            </p>
           )}
         </header>
 
@@ -79,20 +93,40 @@ export default function ProgramDetail({ programa: p, visible, onVolver, onInicio
             <dt>Inversión</dt>
             <dd className="grande">{dinero(p.precio_usd)}</dd>
             {p.precio_en_ficha !== p.precio_usd && (
-              <dd className="nota">Precio en la ficha: {dinero(p.precio_en_ficha)}</dd>
+              <dd className="nota">
+                Precio en la ficha: {dinero(p.precio_en_ficha)}
+              </dd>
             )}
           </div>
         </dl>
         <CuotasSimulator programa={p} />
+        {/* Beneficio internacional: fuera del simulador, en una tarjeta con el mismo canto
+            de recorte que el simulador. */}
+        {internacional && (
+          <section className="bloque internacional">
+            <Globo />
+            <div>
+              <h2>
+                <span>
+                  {CONVALIDACION_INTERNACIONAL.titulo}
+                  <Subrayado />
+                </span>
+              </h2>
+              <p>{CONVALIDACION_INTERNACIONAL.texto}</p>
+              <p className="nota">{CONVALIDACION_INTERNACIONAL.nota}</p>
+            </div>
+          </section>
+        )}
         <dl className="datos">
           <div>
             <dt>Duración</dt>
             <dd className="grande">{p.duracion || POR_CONFIRMAR}</dd>
           </div>
           <div className="ancho">
-            <dt>Inicio de clases</dt>
-            <dd className="grande">{fecha(p.fecha_inicio_clases)}</dd>
-            <dd className="nota">Inicio del programa: {fecha(p.fecha_inicio_programa)}</dd>
+            <dt>Inicio</dt>
+            <dd className="grande">
+              {inicio ? fechaLarga(inicio) : POR_CONFIRMAR}
+            </dd>
           </div>
           <div className="ancho">
             <dt>Horario</dt>
@@ -102,9 +136,8 @@ export default function ProgramDetail({ programa: p, visible, onVolver, onInicio
             <dt>Modalidad</dt>
             <dd>{p.modalidad}</dd>
             {fichaDistinta}
-          </div>         
+          </div>
         </dl>
-        
 
         <div className="dos-columnas sola">
           <div>

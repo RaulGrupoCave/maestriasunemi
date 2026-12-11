@@ -35,6 +35,7 @@ npm run datos    # copia ../datos/maestrias.json a data/maestrias.json
 | `data/maestrias.json` | Copia de `../datos/maestrias.json`. Única fuente de contenido. |
 | `lib/programas.ts` | Tipos, áreas (color, posición, giro), posición de cada burbuja, formato de dinero y fechas. |
 | `lib/cuotas.ts` | Plan de pagos (función pura). |
+| `lib/beneficios.ts` | Beneficios vigentes: formas de pago (descuento y plazo máximo de cada una), vigencia y la simulación completa. |
 | `lib/estudio.ts` | Parser del texto de `horario`, niveles de estudio, jornadas de trabajo y reparto de la semana. |
 | `components/Experience.tsx` | Estado global (`Vista`: inicio, área o programa), cámara del lienzo, vuelo, enlaces `#a=<índice>` / `#m=<id>` y el logo de la portada. |
 | `components/Hero.tsx` | Portada con el grid de áreas (paso 1). |
@@ -43,8 +44,8 @@ npm run datos    # copia ../datos/maestrias.json a data/maestrias.json
 | `components/Trazos.tsx` | Trazos a mano en SVG: el garabato de cada área y las marcas de marcador (flecha, subrayado, círculo). |
 | `components/Selector.tsx` | Buscador compacto de la barra de la ficha, para saltar a otra maestría. |
 | `components/ProgramDetail.tsx` | Ficha de la maestría con todos los campos. |
-| `components/CuotasSimulator.tsx` | Simulador de cuotas. (`StudyPlanner.tsx` ya no se usa.) |
-| `components/WhatsappFlotante.tsx`, `lib/contacto.ts` | Botón flotante de inscripción: elegir cuotas y abrir el chat de WhatsApp. |
+| `components/CuotasSimulator.tsx` | Simulador de cuotas, con la elección del beneficio y el desglose. (`StudyPlanner.tsx` ya no se usa.) |
+| `components/BotonInscripcion.tsx`, `components/useSeleccionPago.ts`, `lib/contacto.ts` | Botón "Quiero inscribirme en esta maestría", centrado abajo en la ficha: abre el chat de WhatsApp con el beneficio y las cuotas elegidos en el simulador y avisa al píxel de Meta (`id="boton-inscripcion"`, evento `Lead`). |
 | `app/globals.css` | Todos los estilos (CSS plano con variables, sin Tailwind). |
 
 ## Reglas de este proyecto

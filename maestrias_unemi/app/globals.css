@@ -1047,7 +1047,7 @@ a {
 .ficha-cuerpo {
   max-width: 1120px;
   margin: 0 auto;
-  padding: clamp(28px, 6vw, 64px) clamp(16px, 4vw, 40px) 80px;
+  padding: clamp(28px, 6vw, 64px) clamp(16px, 4vw, 40px) 130px; /* deja ver el final bajo el botón de inscripción */
   transform: translateY(26px) scale(0.975);
   transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -1135,6 +1135,59 @@ a {
 
 .datos > div {
   padding: 18px 20px;
+}
+
+/* Beneficio internacional: tarjeta de papel con el mismo canto de recorte que el simulador
+   y un globo dibujado a marcador. */
+.bloque.internacional {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+  margin: 28px 0 20px;
+  box-shadow: 7px 8px 0 var(--sombra);
+}
+
+.internacional .globo {
+  flex: none;
+  width: clamp(72px, 10vw, 116px);
+  height: clamp(72px, 10vw, 116px);
+  stroke-width: 2.6;
+  transform: rotate(-8deg);
+}
+
+.bloque.internacional h2 {
+  max-width: 24ch;
+  margin: 0 0 14px;
+  font-family: var(--titulos);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.internacional h2 span {
+  position: relative;
+  display: inline-block;
+}
+
+.internacional .subrayado {
+  position: absolute;
+  left: -1%;
+  bottom: -0.28em;
+  width: 102%;
+  height: 0.3em;
+  stroke-width: 4;
+}
+
+.bloque.internacional p {
+  max-width: 58ch;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.bloque.internacional p.nota {
+  margin-top: 8px;
+  font-size: 0.88rem;
 }
 
 .datos .ancho {
@@ -1364,15 +1417,42 @@ a {
   gap: 16px;
 }
 
-.simulador-cabecera .campo-fecha {
-  flex: none;
+/* El plan, después de la forma de pago: a la izquierda el periodo y lo que se pagaría; a la
+   derecha, apilados, la entrada y el número de cuotas. */
+.simulador-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  grid-template-areas:
+    "periodos campos"
+    "resumen campos";
+  align-items: start;
+  column-gap: 40px;
+  margin-top: 22px;
 }
 
-/* Pago inicial y número de cuotas, uno junto al otro arriba a la derecha. */
+.simulador-plan.de-contado {
+  display: block;
+}
+
+.simulador-plan > .periodos {
+  grid-area: periodos;
+  margin-top: 0;
+}
+
+.simulador-plan > .resumen {
+  grid-area: resumen;
+}
+
 .simulador-campos {
+  grid-area: campos;
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.simulador-campos input,
+.simulador-campos select {
+  width: 100%;
 }
 
 .campo-inicial small {
@@ -1402,13 +1482,199 @@ a {
 }
 
 .campo-fecha.campo-inicial input {
-  width: 130px;
   padding-left: 26px;
   font-variant-numeric: tabular-nums;
 }
 
 .campo-inicial input[aria-invalid="true"] {
   border-color: #c2520f;
+}
+
+/* ---------- Beneficios: forma de pago, requisitos y desglose ---------- */
+
+.beneficios {
+  margin-top: 22px;
+}
+
+.bloque .beneficios h3 {
+  margin-top: 0;
+}
+
+.beneficios-opciones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Cada opción es un recorte: lo que se gana, grande; el nombre del beneficio, debajo. */
+.beneficios-opciones button {
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 46, 69, 0.24);
+  background: none;
+  text-align: left;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.beneficios-opciones b {
+  font-family: var(--titulos);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.beneficios-opciones span {
+  font-size: 0.85rem;
+}
+
+.beneficios-opciones button:hover {
+  background: rgba(0, 46, 69, 0.09);
+}
+
+.beneficios-opciones button.on {
+  background: var(--c);
+  border-color: var(--c);
+  color: var(--sobre);
+}
+
+/* Los requisitos son lo que no se puede pasar por alto: recorte con borde de tinta, título
+   subrayado con marcador y un visto por requisito. Vigencia y combinación quedan debajo,
+   en letra pequeña. */
+.requisitos-beneficio {
+  margin-top: 16px;
+  padding: 18px 20px 14px;
+  border: 2px solid var(--tinta);
+  border-radius: 16px;
+}
+
+.bloque .requisitos-beneficio h3 {
+  margin: 0 0 12px;
+  font-family: var(--titulos);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--tinta);
+}
+
+.requisitos-beneficio h3 span {
+  position: relative;
+  display: inline-block;
+}
+
+.requisitos-beneficio .subrayado {
+  position: absolute;
+  left: -1%;
+  bottom: -0.3em;
+  width: 102%;
+  height: 0.4em;
+  stroke-width: 4;
+}
+
+.requisitos-beneficio li {
+  display: grid;
+  gap: 1px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.requisitos-beneficio li b {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.requisitos-beneficio li small {
+  font-size: 0.82rem;
+  color: var(--tenue);
+}
+
+.beneficio-detalle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  margin: 14px 0 0;
+  padding: 0 2px;
+}
+
+.beneficio-detalle dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--tenue);
+}
+
+.beneficio-detalle dd {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.beneficio-extra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin-top: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.beneficio-extra input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--unemi);
+}
+
+.beneficio-extra small {
+  margin-left: 6px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--tenue);
+}
+
+.desglose {
+  max-width: 480px;
+  margin: 22px 0 0;
+}
+
+.desglose > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.desglose dt {
+  font-size: 0.92rem;
+  color: var(--tenue);
+}
+
+.desglose dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.desglose .total {
+  border-bottom: 2px solid var(--tinta);
+}
+
+.desglose .total dt {
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.desglose .total dd {
+  font-family: var(--titulos);
+  font-size: 1.3rem;
+  font-weight: 700;
 }
 
 .segmentos.periodos {
@@ -1840,139 +2106,99 @@ a {
   color: var(--sobre);
 }
 
-/* ---------- Botón flotante de WhatsApp ---------- */
+/* ---------- Botón de inscripción (centrado abajo, abre WhatsApp) ---------- */
 
-.whatsapp {
+.inscripcion {
   position: absolute;
-  right: clamp(14px, 3vw, 28px);
+  left: 50%;
   bottom: clamp(14px, 3vw, 28px);
   z-index: 30;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
+  width: max-content;
+  max-width: calc(100vw - 28px);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(12px);
+  transform: translate(-50%, 16px);
   transition:
     opacity 0.35s ease,
     transform 0.35s ease,
     visibility 0s 0.35s;
 }
 
-.whatsapp.visible {
+.inscripcion.visible {
   opacity: 1;
   visibility: visible;
-  transform: none;
+  transform: translate(-50%, 0);
   transition:
     opacity 0.5s ease 0.3s,
-    transform 0.5s ease 0.3s;
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s;
 }
 
-.whatsapp-boton {
+/* Azul pleno con letra de papel (contraste 13:1), borde de papel y sombra plena del otro
+   color de marca: destaca igual sobre las tarjetas de papel que sobre el color del área.
+   Al pulsar, el botón baja sobre su sombra. */
+.inscripcion-boton {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 8px 26px 8px 8px;
+  border: 2.5px solid var(--papel);
+  border-radius: 999px;
+  background: var(--unemi);
+  color: var(--papel);
+  text-decoration: none;
+  box-shadow: 5px 6px 0 var(--naranja);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.inscripcion-boton:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 6px 8px 0 var(--naranja);
+}
+
+.inscripcion-boton:active {
+  transform: translate(5px, 6px);
+  box-shadow: 0 0 0 var(--naranja);
+}
+
+.inscripcion-boton:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 4px;
+}
+
+.inscripcion-icono {
+  flex: none;
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
-  padding: 0;
-  border: 0;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: #25d366;
   color: #fff;
-  font-size: 2rem;
-  line-height: 1;
-  box-shadow: 0 8px 24px rgba(0, 46, 69, 0.28);
-  transition: transform 0.2s;
 }
 
-.whatsapp-boton:hover {
-  transform: scale(1.06);
+.inscripcion-icono svg {
+  width: 24px;
+  height: 24px;
 }
 
-.whatsapp-boton svg {
-  width: 32px;
-  height: 32px;
-}
-
-.whatsapp-panel {
-  width: min(340px, calc(100vw - 28px));
-  padding: 20px;
-  border-radius: 20px;
-  border: 2px solid var(--tinta);
-  background: var(--panel);
-  box-shadow: 5px 6px 0 var(--sombra);
-}
-
-.whatsapp-panel h2 {
-  margin: 0;
-  font-family: var(--titulos);
-  font-size: 1.15rem;
-}
-
-.whatsapp-panel p {
-  margin: 0;
-}
-
-.whatsapp-programa {
-  margin-top: 2px !important;
-  font-size: 0.9rem;
-  line-height: 1.35;
-  color: var(--tenue);
-}
-
-.whatsapp-pregunta {
-  margin: 16px 0 8px !important;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.whatsapp-panel .segmentos {
+.inscripcion-texto {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  line-height: 1.25;
 }
 
-.whatsapp-panel .segmentos button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 58px;
-  padding: 0;
-  border-radius: 14px;
-  font-size: 1.2rem;
-  line-height: 1.1;
-}
-
-.whatsapp-ir {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  margin-top: 14px;
-  border-radius: 999px;
-  background: #128c4a;
-  color: #fff;
+.inscripcion-texto b {
+  font-family: var(--titulos);
+  font-size: 1.05rem;
   font-weight: 700;
-  text-decoration: none;
 }
 
-.whatsapp-ir svg {
-  width: 20px;
-  height: 20px;
-}
-
-.whatsapp-ir.inactivo {
-  background: rgba(0, 46, 69, 0.1);
-  color: var(--tenue);
-  cursor: not-allowed;
-}
-
-.whatsapp-nota {
-  margin-top: 10px !important;
-  font-size: 0.78rem;
-  line-height: 1.4;
-  color: var(--tenue);
+.inscripcion-texto span {
+  font-size: 0.8rem;
+  opacity: 0.8;
 }
 
 /* ---------- Pantallas pequeñas ---------- */
@@ -2058,10 +2284,19 @@ a {
     font-size: 1rem; /* 16 px: evita el zoom automático de iOS */
   }
 
-  /* Simulador: los dos campos bajan debajo del título y se reparten el ancho. */
-  .simulador-cabecera {
-    flex-direction: column;
-    align-items: stretch;
+  /* Simulador: los dos campos van juntos, antes del periodo, y se reparten el ancho. */
+  .simulador-plan {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "campos"
+      "periodos"
+      "resumen";
+  }
+
+  .simulador-campos {
+    flex-direction: row;
+    gap: 12px;
+    margin-bottom: 22px;
   }
 
   .simulador-campos > .campo-fecha {
@@ -2071,8 +2306,27 @@ a {
 
   .simulador-campos input,
   .simulador-campos select {
-    width: 100%;
     font-size: 1rem; /* 16 px: evita el zoom automático de iOS */
+  }
+
+  /* Inscripción: en el teléfono el botón ocupa casi todo el ancho, para tocarlo fácil. */
+  .inscripcion {
+    width: calc(100vw - 28px);
+  }
+
+  .inscripcion-boton {
+    gap: 10px;
+    padding-right: 18px;
+  }
+
+  .inscripcion-texto b {
+    font-size: 0.95rem;
+  }
+
+  /* Beneficios: las opciones y sus tres datos se apilan. */
+  .beneficios-opciones,
+  .beneficio-detalle {
+    grid-template-columns: 1fr;
   }
 
   /* Detalle de cuotas: 5 columnas deben caber en ~250 px sin desbordar. */
@@ -2187,8 +2441,8 @@ a {
   .ficha,
   .ficha.visible,
   .ficha-cuerpo,
-  .whatsapp,
-  .whatsapp.visible,
+  .inscripcion,
+  .inscripcion.visible,
   .lienzo,
   .nodo,
   .grupo-titulo,

@@ -78,8 +78,33 @@ export function Flecha() {
 /** Subrayado de marcador: se estira al ancho del texto que subraya. */
 export function Subrayado() {
   return (
-    <svg className="trazo subrayado" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true">
-      <path pathLength={1} d="M4 9.5C42 4 86 12.5 138 7C188 2.5 240 11 296 6.5" />
+    <svg
+      className="trazo subrayado"
+      viewBox="0 0 300 16"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        pathLength={1}
+        d="M4 9.5C42 4 86 12.5 138 7C188 2.5 240 11 296 6.5"
+      />
+    </svg>
+  );
+}
+
+/** Globo terráqueo a mano: acompaña al beneficio internacional de la ficha. */
+export function Globo() {
+  return (
+    <svg className="trazo globo" viewBox="0 0 64 64" aria-hidden="true">
+      <path
+        pathLength={1}
+        d="M32 5C47 4 59 16 59 32C59 48 47 60 31 59C16 58 5 47 5 31C5 16 16 6 35 5"
+      />
+      <path pathLength={1} d="M32 5C20 14 20 50 31 59" />
+      <path pathLength={1} d="M32 5C44 14 44 50 31 59" />
+      <path pathLength={1} d="M5 31C20 34 44 34 59 32" />
+      <path pathLength={1} d="M11 17C24 21 41 21 53 17" />
+      <path pathLength={1} d="M11 46C24 42 41 42 53 46" />
     </svg>
   );
 }
@@ -87,7 +112,12 @@ export function Subrayado() {
 /** Círculo de marcador alrededor de una cifra: el trazo se cruza al cerrar, como a mano. */
 export function Circulo() {
   return (
-    <svg className="trazo circulo" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true">
+    <svg
+      className="trazo circulo"
+      viewBox="0 0 200 80"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
       <path
         pathLength={1}
         d="M150 9C104 0 32 5 13 31C-2 55 44 75 104 74C160 73 200 56 190 30C183 12 140 4 96 7"
