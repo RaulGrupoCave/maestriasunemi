@@ -1417,15 +1417,42 @@ a {
   gap: 16px;
 }
 
-.simulador-cabecera .campo-fecha {
-  flex: none;
+/* El plan, después de la forma de pago: a la izquierda el periodo y lo que se pagaría; a la
+   derecha, apilados, la entrada y el número de cuotas. */
+.simulador-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  grid-template-areas:
+    "periodos campos"
+    "resumen campos";
+  align-items: start;
+  column-gap: 40px;
+  margin-top: 22px;
 }
 
-/* Pago inicial y número de cuotas, uno junto al otro arriba a la derecha. */
+.simulador-plan.de-contado {
+  display: block;
+}
+
+.simulador-plan > .periodos {
+  grid-area: periodos;
+  margin-top: 0;
+}
+
+.simulador-plan > .resumen {
+  grid-area: resumen;
+}
+
 .simulador-campos {
+  grid-area: campos;
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.simulador-campos input,
+.simulador-campos select {
+  width: 100%;
 }
 
 .campo-inicial small {
@@ -1455,7 +1482,6 @@ a {
 }
 
 .campo-fecha.campo-inicial input {
-  width: 130px;
   padding-left: 26px;
   font-variant-numeric: tabular-nums;
 }
@@ -2258,10 +2284,19 @@ a {
     font-size: 1rem; /* 16 px: evita el zoom automático de iOS */
   }
 
-  /* Simulador: los dos campos bajan debajo del título y se reparten el ancho. */
-  .simulador-cabecera {
-    flex-direction: column;
-    align-items: stretch;
+  /* Simulador: los dos campos van juntos, antes del periodo, y se reparten el ancho. */
+  .simulador-plan {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "campos"
+      "periodos"
+      "resumen";
+  }
+
+  .simulador-campos {
+    flex-direction: row;
+    gap: 12px;
+    margin-bottom: 22px;
   }
 
   .simulador-campos > .campo-fecha {
@@ -2271,7 +2306,6 @@ a {
 
   .simulador-campos input,
   .simulador-campos select {
-    width: 100%;
     font-size: 1rem; /* 16 px: evita el zoom automático de iOS */
   }
 

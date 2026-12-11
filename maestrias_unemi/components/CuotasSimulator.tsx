@@ -114,48 +114,6 @@ export default function CuotasSimulator({
             Mira cuánto representa la maestría en tu día a día.
           </p>
         </div>
-        {!deContado && (
-          <div className="simulador-campos">
-            <label className="campo-fecha campo-inicial">
-              <span>Entrada</span>
-              <span className="con-moneda">
-                <input
-                  type="number"
-                  inputMode="decimal"
-                  min={PAGO_INICIAL_MINIMO}
-                  max={maximo}
-                  step={10}
-                  value={textoInicial}
-                  aria-describedby="nota-inicial"
-                  aria-invalid={fueraDeRango}
-                  onChange={(e) => setTextoInicial(e.target.value)}
-                  onBlur={() => setTextoInicial(String(inicial))}
-                />
-              </span>
-              <small
-                id="nota-inicial"
-                className={fueraDeRango ? "alerta" : undefined}
-              >
-                {fueraDeRango
-                  ? `Entre ${dinero(PAGO_INICIAL_MINIMO)} y ${dinero(maximo)}`
-                  : `Desde ${dinero(PAGO_INICIAL_MINIMO)}`}
-              </small>
-            </label>
-            <label className="campo-fecha">
-              <span>Número de cuotas</span>
-              <select
-                value={cuotas}
-                onChange={(e) => setElegidas(Number(e.target.value))}
-              >
-                {opciones.map((n) => (
-                  <option key={n} value={n}>
-                    {n} cuotas
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-        )}
       </div>
 
       {/* Beneficios vigentes: se elige uno, porque cada uno es una forma de pago distinta. */}
@@ -231,58 +189,105 @@ export default function CuotasSimulator({
         </div>
       )}
 
-      {!deContado && (
-        <div
-          className="segmentos periodos"
-          role="radiogroup"
-          aria-label="Ver el valor por"
-        >
-          {PERIODOS.map((x) => (
-            <button
-              key={x.id}
-              type="button"
-              role="radio"
-              aria-checked={periodo === x.id}
-              className={periodo === x.id ? "on" : ""}
-              onClick={() => setPeriodo(x.id)}
-            >
-              {x.nombre}
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div className="resumen">
-        <div className="principal">
-          <span className="nota">
-            {deContado ? "Pagarías una sola vez" : actual.titulo}
-          </span>
-          {/* La cifra que importa va rodeada con marcador; el trazo se repite al cambiar
-              el periodo, el número de cuotas o la forma de pago. */}
-          <strong>
-            {dinero(principal)}
-            <Circulo key={`${periodo}-${cuotas}-${forma.id}`} />
-          </strong>
-        </div>
-        {!deContado &&
-          PERIODOS.filter((x) => x.id !== periodo).map((x) => (
-            <div key={x.id}>
-              <span>{x.nombre}</span>
-              <b>{dinero(equivalente(mensual, x.id))}</b>
+      {/* Ya elegida la forma de pago, se arma el plan: entrada y cuotas a la derecha en
+          escritorio; en el teléfono van antes de "Pagarías por día". */}
+      <div
+        className={deContado ? "simulador-plan de-contado" : "simulador-plan"}
+      >
+        {!deContado && (
+          <div className="simulador-campos">
+            <label className="campo-fecha campo-inicial">
+              <span>Entrada</span>
+              <span className="con-moneda">
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min={PAGO_INICIAL_MINIMO}
+                  max={maximo}
+                  step={10}
+                  value={textoInicial}
+                  aria-describedby="nota-inicial"
+                  aria-invalid={fueraDeRango}
+                  onChange={(e) => setTextoInicial(e.target.value)}
+                  onBlur={() => setTextoInicial(String(inicial))}
+                />
+              </span>
+              <small
+                id="nota-inicial"
+                className={fueraDeRango ? "alerta" : undefined}
+              >
+                {fueraDeRango
+                  ? `Entre ${dinero(PAGO_INICIAL_MINIMO)} y ${dinero(maximo)}`
+                  : `Desde ${dinero(PAGO_INICIAL_MINIMO)}`}
+              </small>
+            </label>
+            <label className="campo-fecha">
+              <span>Número de cuotas</span>
+              <select
+                value={cuotas}
+                onChange={(e) => setElegidas(Number(e.target.value))}
+              >
+                {opciones.map((n) => (
+                  <option key={n} value={n}>
+                    {n} cuotas
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        )}
+        {!deContado && (
+          <div
+            className="segmentos periodos"
+            role="radiogroup"
+            aria-label="Ver el valor por"
+          >
+            {PERIODOS.map((x) => (
+              <button
+                key={x.id}
+                type="button"
+                role="radio"
+                aria-checked={periodo === x.id}
+                className={periodo === x.id ? "on" : ""}
+                onClick={() => setPeriodo(x.id)}
+              >
+                {x.nombre}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="resumen">
+          <div className="principal">
+            <span className="nota">
+              {deContado ? "Pagarías una sola vez" : actual.titulo}
+            </span>
+            {/* La cifra que importa va rodeada con marcador; el trazo se repite al cambiar
+                el periodo, el número de cuotas o la forma de pago. */}
+            <strong>
+              {dinero(principal)}
+              <Circulo key={`${periodo}-${cuotas}-${forma.id}`} />
+            </strong>
+          </div>
+          {!deContado &&
+            PERIODOS.filter((x) => x.id !== periodo).map((x) => (
+              <div key={x.id}>
+                <span>{x.nombre}</span>
+                <b>{dinero(equivalente(mensual, x.id))}</b>
+              </div>
+            ))}
+          {simulacion.descuento > 0 && (
+            <div>
+              <span>Ahorras</span>
+              <b>{dinero(simulacion.descuento)}</b>
             </div>
-          ))}
-        {simulacion.descuento > 0 && (
-          <div>
-            <span>Ahorras</span>
-            <b>{dinero(simulacion.descuento)}</b>
-          </div>
-        )}
-        {ultima && (
-          <div>
-            <span>Terminas de pagar</span>
-            <b>{fechaCorta(ultima.fecha)}</b>
-          </div>
-        )}
+          )}
+          {ultima && (
+            <div>
+              <span>Terminas de pagar</span>
+              <b>{fechaCorta(ultima.fecha)}</b>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Las cuentas, paso a paso: del precio regular a lo que se paga en cada cuota. */}
