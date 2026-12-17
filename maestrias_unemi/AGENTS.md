@@ -37,6 +37,7 @@ npm run datos    # copia ../datos/maestrias.json a data/maestrias.json
 | `lib/cuotas.ts` | Plan de pagos (función pura). |
 | `lib/beneficios.ts` | Beneficios vigentes: formas de pago (descuento y plazo máximo de cada una), vigencia y la simulación completa. |
 | `lib/estudio.ts` | Parser del texto de `horario`, niveles de estudio, jornadas de trabajo y reparto de la semana. |
+| `app/layout.tsx` | Fuentes, metadatos y código base del píxel de Meta (solo en producción). |
 | `components/Experience.tsx` | Estado global (`Vista`: inicio, área o programa), cámara del lienzo, vuelo, enlaces `#a=<índice>` / `#m=<id>` y el logo de la portada. |
 | `components/Hero.tsx` | Portada con el grid de áreas (paso 1). |
 | `components/AreaPanel.tsx` | Grid de maestrías del área elegida (paso 2). |
