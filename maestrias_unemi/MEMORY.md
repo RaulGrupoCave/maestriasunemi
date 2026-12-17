@@ -74,8 +74,13 @@ fecha cuando se decida algo nuevo; corrige o borra las que dejen de ser ciertas.
   abajo**, en azul pleno con borde de papel y sombra naranja, para que se vea en áreas azules y
   naranjas. Sigue abriendo el mismo chat de WhatsApp. Tiene `id="boton-inscripcion"` y, si el
   código base del píxel (`fbq`) está cargado, envía `Lead` con `content_name` (maestría) y
-  `content_category` (área). **El código base del píxel aún no está instalado**: falta que el
-  cliente entregue el ID del píxel.
+  `content_category` (área). El código base está en `app/layout.tsx`
+  desde el 2026-12-17 (ID `1879610699996235`, dado por el cliente).
+- **El píxel solo existe en producción** (`CONTEXT === "production"` en el build de Netlify): ni
+  en local ni en la rama `dev` se carga. Lleva `fbq.disablePushState = true` porque
+  `fbevents.js` envía un `PageView` por cada `pushState` que cambia la URL, y aquí eso pasa al
+  abrir cada área o maestría. No crear además un `Lead` para ese botón en el Administrador de
+  eventos: se contaría doble.
 - **Inscripción por WhatsApp** (historia): botón flotante abajo a la derecha, solo dentro de la ficha, que
   abre un chat con **+593 968 366 623** (`lib/contacto.ts`; el número lo dio el cliente, no
   viene del JSON). Desde el 2026-12-08 (pedido del cliente: no volver a preguntar las cuotas)
