@@ -63,7 +63,6 @@ export default function BotonInscripcion({ programa, visible, area }: Props) {
           <LogoWhatsapp />
         </span>
         <span className="inscripcion-texto">
-          <span>(SIM)</span>
           <b>Quiero inscribirme en esta maestría</b>
           {seleccion && <span>{formaDePago(seleccion)}</span>}
         </span>

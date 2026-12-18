@@ -22,7 +22,7 @@ export function mensajeInscripcion(nombre: string, s: SeleccionPago | null): str
   const graduado = s.graduado
     ? " Soy graduado de UNEMI y quiero aplicar a la matrícula gratuita."
     : "";
-  return `Quiero inscribirme a la ${nombre} con esta forma de pago: ${formaDePago(s)}.${graduado}`;
+  return `(SIM) Quiero inscribirme a la ${nombre} con esta forma de pago: ${formaDePago(s)}.${graduado}`;
 }
 
 /** Enlace a un chat de WhatsApp con el mensaje de inscripción ya escrito. */
